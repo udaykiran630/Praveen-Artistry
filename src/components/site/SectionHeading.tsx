@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Reveal, RevealText } from "./Reveal";
+import { Reveal } from "./Reveal";
 
 export function SectionHeading({
   eyebrow,
@@ -23,12 +23,8 @@ export function SectionHeading({
         {eyebrow}
       </span>
       <h2 className="mt-3.5 font-display text-2xl font-bold uppercase leading-tight tracking-[0.03em] text-white sm:mt-5 sm:text-3xl md:text-[2.375rem]">
-        <RevealText text={title} onScroll delay={0.05} />{" "}
-        {accent && (
-          <span className="text-gold-gradient">
-            <RevealText text={accent} onScroll delay={0.14} />
-          </span>
-        )}
+        {title}{" "}
+        {accent && <span className="text-gold-gradient">{accent}</span>}
       </h2>
       <div className={cn("gold-rule mt-3.5 w-16 sm:mt-5 sm:w-20", align === "center" && "mx-auto")} />
       {intro && <p className="mt-3.5 text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-[15.5px] sm:leading-[1.8]">{intro}</p>}
