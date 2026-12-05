@@ -23,7 +23,75 @@ const STUDIO_REVIEW_HIGHLIGHTS = [
     quote:
       "Praised for a clean, professional studio environment conveniently located opposite Temple Street Park in Venkateswara Nagar, open daily 7:00 AM – 9:00 PM.",
   },
+  {
+    title: "Traditional & Modern Looks",
+    category: "Hair & Draping",
+    quote:
+      "Consistent appreciation for neat saree draping, authentic South Indian poola jada hairstyling, sculpted reception buns, and customized jewellery pairing.",
+  },
+  {
+    title: "Personalised Trials & Care",
+    category: "Bridal Consultations",
+    quote:
+      "Brides commend pre-bridal skin prep tips, calm shade matching, and attentive adjustments tailored cleanly to outfit colors and lighting.",
+  },
+  {
+    title: "Career-Ready Confidence",
+    category: "Alumni Support",
+    quote:
+      "Graduates leave ready for independent bridal bookings with kit guidance, speed-building practice, and ongoing mentor feedback from the studio team.",
+  },
 ] as const;
+
+type ReviewCardEntry = {
+  id: string;
+  heading?: string;
+  quote: string;
+  footerLabel: string;
+  footerSub?: string | null;
+  href?: string;
+};
+
+function ReviewMarqueeCard({ entry }: { entry: ReviewCardEntry }) {
+  return (
+    <article className="nvj-bento-card flex w-[82vw] shrink-0 flex-col justify-between p-7 sm:w-85 lg:w-95">
+      <div>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-0.5 text-[#FBBC04]">
+            {Array.from({ length: 5 }).map((_, idx) => (
+              <Star key={idx} className="h-3.5 w-3.5 fill-[#FBBC04] text-[#FBBC04]" />
+            ))}
+          </div>
+          <GoogleGIcon className="h-4 w-4" />
+        </div>
+        {entry.heading && (
+          <h3 className="mt-4 font-display text-base font-bold uppercase tracking-[0.03em] text-white">
+            {entry.heading}
+          </h3>
+        )}
+        <p className="mt-2.5 text-[14.5px] leading-[1.75] text-slate-200">{entry.quote}</p>
+      </div>
+      <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+        <div>
+          <span className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#FBC44B]">
+            {entry.footerLabel}
+          </span>
+          {entry.footerSub && <p className="mt-0.5 text-xs text-slate-400">{entry.footerSub}</p>}
+        </div>
+        {entry.href && (
+          <a
+            href={entry.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs text-slate-300 transition-colors hover:text-[#FBC44B]"
+          >
+            Google <ArrowUpRight className="h-3 w-3" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
 
 function GoogleGIcon({ className }: { className?: string }) {
   return (
@@ -49,6 +117,31 @@ function GoogleGIcon({ className }: { className?: string }) {
 }
 
 export function GoogleReviewsSection({ items = [] }: { items?: Testimonial[] }) {
+  const entries: ReviewCardEntry[] =
+    items.length > 0
+      ? [
+          ...items.map((t) => ({
+            id: `review-${t.id}`,
+            quote: `“${t.quote}”`,
+            footerLabel: t.name,
+            footerSub: t.course,
+          })),
+          ...STUDIO_REVIEW_HIGHLIGHTS.slice(0, Math.max(0, 6 - items.length)).map((item) => ({
+            id: `highlight-${item.title}`,
+            heading: item.title,
+            quote: item.quote,
+            footerLabel: item.category,
+            href: GOOGLE_SHARE_URL,
+          })),
+        ]
+      : STUDIO_REVIEW_HIGHLIGHTS.map((item) => ({
+          id: `highlight-${item.title}`,
+          heading: item.title,
+          quote: item.quote,
+          footerLabel: item.category,
+          href: GOOGLE_SHARE_URL,
+        }));
+
   return (
     <section
       className="relative overflow-hidden border-y border-[#FBC44B]/20 py-24 md:py-28"
@@ -103,58 +196,25 @@ export function GoogleReviewsSection({ items = [] }: { items?: Testimonial[] }) 
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {items.length > 0
-            ? items.slice(0, 3).map((t, i) => (
-                <Reveal key={t.id} delay={i * 0.08} className="nvj-bento-card flex flex-col justify-between p-7">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-0.5 text-[#FBBC04]">
-                        {Array.from({ length: 5 }).map((_, idx) => (
-                          <Star key={idx} className="h-3.5 w-3.5 fill-[#FBBC04] text-[#FBBC04]" />
-                        ))}
-                      </div>
-                      <GoogleGIcon className="h-4 w-4" />
-                    </div>
-                    <p className="mt-4 text-[14.5px] leading-[1.75] text-slate-200">&ldquo;{t.quote}&rdquo;</p>
-                  </div>
-                  <div className="mt-6 border-t border-white/10 pt-4">
-                    <p className="font-display text-sm font-bold uppercase tracking-wider text-white">{t.name}</p>
-                    {t.course && <p className="mt-0.5 text-xs text-[#FBC44B]">{t.course}</p>}
-                  </div>
-                </Reveal>
-              ))
-            : STUDIO_REVIEW_HIGHLIGHTS.map((item, i) => (
-                <Reveal key={item.title} delay={i * 0.08} className="nvj-bento-card flex flex-col justify-between p-7">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-0.5 text-[#FBBC04]">
-                        {Array.from({ length: 5 }).map((_, idx) => (
-                          <Star key={idx} className="h-3.5 w-3.5 fill-[#FBBC04] text-[#FBBC04]" />
-                        ))}
-                      </div>
-                      <GoogleGIcon className="h-4 w-4" />
-                    </div>
-                    <h3 className="mt-4 font-display text-base font-bold uppercase tracking-[0.03em] text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-[14.5px] leading-[1.75] text-slate-300">{item.quote}</p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                    <span className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#FBC44B]">
-                      {item.category}
-                    </span>
-                    <a
-                      href={GOOGLE_SHARE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-slate-300 transition-colors hover:text-[#FBC44B]"
-                    >
-                      Google <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  </div>
-                </Reveal>
+        <div
+          className="nvj-marquee-viewport mt-12 overflow-hidden py-3"
+          style={{
+            maskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
+          }}
+        >
+          <div className="nvj-marquee-track">
+            <div className="flex shrink-0 gap-6 pr-6">
+              {entries.map((entry) => (
+                <ReviewMarqueeCard key={entry.id} entry={entry} />
               ))}
+            </div>
+            <div className="flex shrink-0 gap-6 pr-6" aria-hidden="true">
+              {entries.map((entry) => (
+                <ReviewMarqueeCard key={`${entry.id}-dup`} entry={entry} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
