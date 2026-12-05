@@ -51,7 +51,7 @@ export function GlobalParticleCanvas() {
         y: ry,
         dirX: Math.cos(angle),
         dirY: Math.sin(angle),
-        scrollSpeed: 0.14 + (i % 6) * 0.055,
+        scrollSpeed: 0.045 + (i % 6) * 0.016,
         size: tier === 0 ? 2.2 : tier < 4 ? 1.45 : 0.8 + (i % 3) * 0.2,
         baseAlpha: tier === 0 ? 0.95 : 0.45 + (i % 5) * 0.1,
         twinkleSpeed: 0.7 + (i % 7) * 0.25,
@@ -99,7 +99,7 @@ export function GlobalParticleCanvas() {
     const draw = (now: number) => {
       const t = reducedMotion ? 1.2 : (now - startTime) / 1000;
       if (!reducedMotion) {
-        smoothScrollY += (targetScrollY - smoothScrollY) * 0.14;
+        smoothScrollY += (targetScrollY - smoothScrollY) * 0.06;
       }
 
       ctx.clearRect(0, 0, width, height);
@@ -108,7 +108,8 @@ export function GlobalParticleCanvas() {
         const s = stars[i];
         if (!s) continue;
 
-        const travel = reducedMotion ? 0 : smoothScrollY * s.scrollSpeed;
+        const ambientTravel = reducedMotion ? 0 : t * (1.8 + (i % 4) * 0.65);
+        const travel = reducedMotion ? 0 : ambientTravel + smoothScrollY * s.scrollSpeed;
         const rawX = s.x * width + s.dirX * travel;
         const rawY = s.y * height + s.dirY * travel;
         const sx = ((rawX % width) + width) % width;

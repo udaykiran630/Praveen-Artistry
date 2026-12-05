@@ -51,7 +51,7 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="relative z-20 flex min-h-0 items-center overflow-hidden border-b border-white/10 bg-[#040D1E] pb-8 pt-4 md:min-h-[80svh] md:py-20"
+      className="relative z-20 flex min-h-0 items-center overflow-hidden border-b border-white/10 bg-[#040D1E] pb-8 pt-4 md:h-[calc(100svh-77px)] md:min-h-135 md:py-8 lg:py-10"
     >
       {/* Desktop full-bleed hero image */}
       <motion.img
@@ -61,7 +61,7 @@ function Hero() {
         decoding="sync"
         fetchPriority="high"
         style={{ y, scale }}
-        className="absolute inset-0 hidden h-full w-full object-cover object-[72%_20%] opacity-100 md:block"
+        className="absolute inset-0 hidden h-full w-full object-cover object-[74%_15%] opacity-100 md:block"
       />
       {/* Left-side editorial gradient behind headline while keeping the bride portrait 100% clear */}
       <div
@@ -73,7 +73,7 @@ function Hero() {
         className="absolute inset-0 hidden bg-linear-to-t from-[#040D1E]/90 via-transparent via-22% to-transparent md:block"
       />
 
-      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-330 px-4 sm:pl-12 md:px-6 md:pl-14 xl:pl-6">
+      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-330 px-4 sm:pl-12 md:px-6 md:pl-14 2xl:pl-6">
         {/* Compact mobile hero portrait so image + copy + buttons fit cleanly in a single screen */}
         <div className="relative mb-4 overflow-hidden rounded-2xl border border-[#FBC44B]/30 shadow-[0_12px_32px_rgba(0,0,0,0.45)] md:hidden">
           <img
