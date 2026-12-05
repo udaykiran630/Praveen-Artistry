@@ -21,13 +21,13 @@ import { coursesQuery, galleryQuery, testimonialsQuery } from "@/lib/queries";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Praveen Artistry — Master the Art of Beauty | Makeup School & Studio" },
+      { title: "Praveen Artistry | Makeup School & Studio | Master the Art of Beauty" },
       {
         name: "description",
         content:
           "Learn professional, bridal, HD and party makeup and hairstyling at Praveen Artistry Makeup School & Studio. Hands-on training with personal guidance.",
       },
-      { property: "og:title", content: "Praveen Artistry — Master the Art of Beauty" },
+      { property: "og:title", content: "Praveen Artistry Makeup School & Studio" },
       {
         property: "og:description",
         content: "Professional makeup and hairstyling courses at Praveen Artistry Makeup School & Studio.",
