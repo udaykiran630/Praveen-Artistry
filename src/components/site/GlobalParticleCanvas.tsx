@@ -3,6 +3,9 @@ import { useEffect, useRef } from "react";
 interface GalaxyStar {
   x: number;
   y: number;
+  dirX: number;
+  dirY: number;
+  scrollSpeed: number;
   size: number;
   baseAlpha: number;
   twinkleSpeed: number;
@@ -12,8 +15,9 @@ interface GalaxyStar {
 }
 
 /**
- * Full-viewport stable golden & white glowing galaxy starfield rendered strictly
- * behind content and images on the dark blue theme background.
+ * Full-viewport golden & white glowing galaxy starfield rendered strictly
+ * behind content and images; each star glides smoothly along its own unique
+ * direction as the user scrolls the page.
  */
 export function GlobalParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -31,15 +35,23 @@ export function GlobalParticleCanvas() {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = 0;
 
-    // Deterministic seeded positions so stars remain completely stable across resizes
+    let targetScrollY = window.scrollY;
+    let smoothScrollY = window.scrollY;
+
+    // Deterministic seeded positions and individual 360-degree travel directions
     const starCount = 135;
     const stars: GalaxyStar[] = Array.from({ length: starCount }, (_, i) => {
       const tier = i % 10;
       const rx = ((i * 73.13 + 19.7) % 100) / 100;
       const ry = ((i * 41.89 + 7.3) % 100) / 100;
+      // Pseudo-random per-star direction around 360 degrees (up, down, left, right, diagonal)
+      const angle = ((i * 137.508 + 23.4) % 360) * (Math.PI / 180);
       return {
         x: rx,
         y: ry,
+        dirX: Math.cos(angle),
+        dirY: Math.sin(angle),
+        scrollSpeed: 0.14 + (i % 6) * 0.055,
         size: tier === 0 ? 2.2 : tier < 4 ? 1.45 : 0.8 + (i % 3) * 0.2,
         baseAlpha: tier === 0 ? 0.95 : 0.45 + (i % 5) * 0.1,
         twinkleSpeed: 0.7 + (i % 7) * 0.25,
@@ -48,6 +60,11 @@ export function GlobalParticleCanvas() {
         sparkle: tier === 0 || tier === 5,
       };
     });
+
+    const onScroll = () => {
+      targetScrollY = window.scrollY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     const resize = () => {
       width = window.innerWidth;
@@ -81,14 +98,22 @@ export function GlobalParticleCanvas() {
 
     const draw = (now: number) => {
       const t = reducedMotion ? 1.2 : (now - startTime) / 1000;
+      if (!reducedMotion) {
+        smoothScrollY += (targetScrollY - smoothScrollY) * 0.14;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         if (!s) continue;
 
-        const sx = s.x * width;
-        const sy = s.y * height;
+        const travel = reducedMotion ? 0 : smoothScrollY * s.scrollSpeed;
+        const rawX = s.x * width + s.dirX * travel;
+        const rawY = s.y * height + s.dirY * travel;
+        const sx = ((rawX % width) + width) % width;
+        const sy = ((rawY % height) + height) % height;
+
         const twinkle = reducedMotion ? 1 : 0.74 + 0.26 * Math.sin(t * s.twinkleSpeed + s.twinkleOffset);
         const alpha = Math.min(1, s.baseAlpha * twinkle);
         const rgb = s.isGold ? "251, 196, 75" : "255, 255, 255";
@@ -124,6 +149,7 @@ export function GlobalParticleCanvas() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", resize);
     };
   }, []);
