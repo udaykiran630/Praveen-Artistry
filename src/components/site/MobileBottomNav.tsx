@@ -12,10 +12,10 @@ const MOBILE_NAV_ITEMS = [
   { to: "/contact", label: "Contact", Icon: Phone },
 ] as const;
 
-const BAR_HEIGHT = 88;
-const DECK_Y = 22;
-const NOTCH_DEPTH_Y = 54;
-const NOTCH_HALF_W = 46;
+const BAR_HEIGHT = 80;
+const DECK_Y = 20;
+const NOTCH_DEPTH_Y = 50;
+const NOTCH_HALF_W = 42;
 
 function resolveTabIndex(pathname: string): number {
   if (pathname.startsWith("/classes") || pathname.startsWith("/courses")) return 1;
@@ -95,7 +95,7 @@ export function MobileBottomNav() {
 
   const fillPath = useTransform(springCx, (cx) => buildNotchFillPath(cx, barWidth));
   const strokePath = useTransform(springCx, (cx) => buildNotchStrokePath(cx, barWidth));
-  const bubbleLeft = useTransform(springCx, (cx) => cx - 24);
+  const bubbleLeft = useTransform(springCx, (cx) => cx - 22);
 
   const ActiveIcon = MOBILE_NAV_ITEMS[activeIndex]?.Icon ?? Home;
 
@@ -126,15 +126,18 @@ export function MobileBottomNav() {
 
       {/* Hopping Floating Golden Active Orb */}
       <motion.div
-        style={{ left: bubbleLeft, top: "4px" }}
+        style={{ left: bubbleLeft, top: "3px" }}
         className="pointer-events-none absolute z-20"
         aria-hidden="true"
       >
         <motion.div
           animate={hopControls}
-          className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#040D1E] bg-linear-to-br from-[#FFE599] via-[#FBC44B] to-[#D99B26] text-[#040D1E] shadow-[0_6px_22px_rgba(251,196,75,0.58)]"
+          className={cn(
+            "flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#040D1E] bg-linear-to-br from-[#FFE599] via-[#FBC44B] to-[#D99B26] text-[#040D1E] shadow-[0_6px_20px_rgba(251,196,75,0.55)]",
+            activeIndex === 2 && "nvj-slow-blink",
+          )}
         >
-          <ActiveIcon className="h-5 w-5 stroke-[2.3]" />
+          <ActiveIcon className="h-4.5 w-4.5 stroke-[2.3]" />
         </motion.div>
       </motion.div>
 
@@ -154,7 +157,7 @@ export function MobileBottomNav() {
               to={item.to}
               onClick={() => setActiveIndex(idx)}
               aria-current={isActive ? "page" : undefined}
-              className="group relative flex h-full flex-col items-center justify-end gap-1 pb-0.5 text-center select-none"
+              className="group relative flex h-full flex-col items-center justify-end gap-1 pb-0.5 text-center outline-none select-none focus:outline-none"
             >
               <span
                 className={cn(
@@ -162,16 +165,16 @@ export function MobileBottomNav() {
                   isActive
                     ? "translate-y-2 scale-75 opacity-0"
                     : isFeatured
-                      ? "mb-0.5 h-7 w-7 rounded-full border border-[#FBC44B]/60 bg-[#FBC44B]/15 text-[#FBC44B] shadow-[0_0_12px_rgba(251,196,75,0.28)]"
+                      ? "nvj-slow-blink mb-0.5 h-7 w-7 rounded-full border border-[#FBC44B]/75 bg-[#FBC44B]/18 text-[#FBC44B]"
                       : "text-slate-300 group-hover:text-white",
                 )}
               >
-                <Icon className={cn(isFeatured && !isActive ? "h-4 w-4" : "h-5 w-5")} />
+                <Icon className={cn(isFeatured && !isActive ? "h-3.5 w-3.5" : "h-4.5 w-4.5")} />
               </span>
 
               <span
                 className={cn(
-                  "font-display text-[10px] font-bold uppercase tracking-[0.06em] transition-colors",
+                  "whitespace-nowrap font-display text-[8.5px] font-bold uppercase leading-none tracking-[0.04em] transition-colors sm:text-[9.5px]",
                   isActive
                     ? "text-[#FBC44B]"
                     : isFeatured

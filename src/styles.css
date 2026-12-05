@@ -304,6 +304,24 @@
   }
 }
 
+@keyframes nvjSlowBlink {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+    box-shadow: 0 0 8px rgba(251, 196, 75, 0.25);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(251, 196, 75, 0.72), 0 0 6px rgba(255, 229, 153, 0.55);
+  }
+}
+
+.nvj-slow-blink {
+  animation: nvjSlowBlink 2.6s ease-in-out infinite;
+}
+
 .nvj-preloader-logo {
   animation: nvjPreloaderLogo 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -327,7 +345,8 @@
 @media (prefers-reduced-motion: reduce) {
   .nvj-preloader-logo,
   .nvj-preloader-bar,
-  .nvj-marquee-track {
+  .nvj-marquee-track,
+  .nvj-slow-blink {
     animation: none;
   }
 }

@@ -99,7 +99,7 @@ function Hero() {
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B] shadow-[0_0_8px_#FBC44B]" />
           Praveen Artistry · Makeup School &amp; Studio
         </motion.span>
-        <h1 className="mt-3.5 max-w-4xl font-display text-[1.85rem] font-extrabold uppercase leading-[1.1] tracking-[0.03em] text-white sm:text-5xl md:mt-7 lg:text-[4.25rem]">
+        <h1 className="mt-3 max-w-4xl font-display text-[1.6rem] font-extrabold uppercase leading-[1.12] tracking-[0.03em] text-white sm:text-5xl md:mt-7 lg:text-[4.25rem]">
           <RevealText text="MASTER THE" ready={ready} delay={0.1} />
           <br />
           <RevealText text="ART OF" ready={ready} delay={0.2} />{" "}
@@ -111,7 +111,7 @@ function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 md:mt-6 md:text-lg md:leading-[1.8]"
+          className="mt-2.5 max-w-xl text-xs leading-relaxed text-slate-300 sm:text-sm md:mt-6 md:text-lg md:leading-[1.8]"
         >
           Discover Your Passion. Learn Professional Makeup. Create Your Future.
         </motion.p>
