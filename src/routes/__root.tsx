@@ -152,7 +152,7 @@ function RootComponent() {
       {!isBackOffice && <PagePreloader />}
       {!isBackOffice && <GlobalParticleCanvas />}
       {!isBackOffice && <SiteHeader />}
-      <main className="relative z-10">
+      <main className="relative z-10 overflow-x-clip">
         <Outlet />
       </main>
       {!isBackOffice && <SiteFooter />}

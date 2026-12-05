@@ -143,25 +143,25 @@ function Home() {
       <Hero />
 
       {/* Intro */}
-      <section className="relative overflow-hidden bg-transparent py-24 md:py-32">
+      <section className="relative overflow-hidden bg-transparent py-12 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto grid max-w-330 items-center gap-14 px-5 md:grid-cols-12 md:px-6">
-          <Reveal className="md:col-span-5">
+        <div className="relative z-10 mx-auto grid max-w-330 items-center gap-7 px-4 md:grid-cols-12 md:gap-14 md:px-6">
+          <Reveal className="min-w-0 md:col-span-5">
             <div className="frame-gold relative z-20">
-              <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="eager" decoding="async" className="aspect-4/5 w-full object-cover" />
+              <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="eager" decoding="async" className="aspect-4/3 w-full object-cover sm:aspect-4/5" />
             </div>
           </Reveal>
-          <div className="md:col-span-6 md:col-start-7">
+          <div className="min-w-0 md:col-span-6 md:col-start-7">
             <SectionHeading
               eyebrow="The Academy"
               title="Beauty Is An Art."
               accent="Master It With Passion."
               intro="At Praveen Artistry Makeup School & Studio, students learn the craft the way professionals work — hands-on, on real faces, with personal correction at every step. From your very first brush stroke to your first bridal client, we guide you all the way."
             />
-            <Reveal delay={0.2} className="mt-8">
+            <Reveal delay={0.2} className="mt-5 sm:mt-8">
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-3 rounded-md border border-[#FBC44B]/40 bg-[#FBC44B]/10 px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#FBC44B] transition-all hover:bg-[#FBC44B] hover:text-[#040D1E]"
+                className="group inline-flex items-center gap-3 rounded-md border border-[#FBC44B]/40 bg-[#FBC44B]/10 px-5 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#FBC44B] transition-all hover:bg-[#FBC44B] hover:text-[#040D1E] sm:px-6 sm:py-3 sm:text-xs"
               >
                 Meet Praveen Artistry
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -172,14 +172,14 @@ function Home() {
       </section>
 
       {/* Courses */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-24 md:py-32">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-12 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div
           aria-hidden
           className="pointer-events-none absolute -left-20 top-0 h-110 w-110 rounded-full bg-[#1D1A8B]/25 blur-[110px]"
         />
-        <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-8">
             <SectionHeading eyebrow="Beauty Classes" title="Courses crafted for" accent="every ambition." />
             <Reveal>
               <Button asChild variant="goldOutline" size="lg">
@@ -187,7 +187,7 @@ function Home() {
               </Button>
             </Reveal>
           </div>
-          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-7 md:mt-14 lg:grid-cols-3">
             {data.courses.map((c, i) => (
               <Reveal key={c.id} delay={(i % 3) * 0.03}>
                 <CourseCard course={c} index={i} />
@@ -202,16 +202,16 @@ function Home() {
       <StudioServicesSection />
 
       {gallery && gallery.length > 0 && (
-        <section className="relative overflow-hidden bg-transparent py-24 md:py-32">
+        <section className="relative overflow-hidden bg-transparent py-12 md:py-32">
           <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-          <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-8">
               <SectionHeading eyebrow="Portfolio" title="Recent" accent="work." />
               <Button asChild variant="goldOutline" size="lg">
                 <Link to="/gallery">View full gallery</Link>
               </Button>
             </div>
-            <div className="mt-14">
+            <div className="mt-8 md:mt-14">
               <GalleryGrid items={gallery.slice(0, 6)} />
             </div>
           </div>
@@ -245,29 +245,29 @@ function Home() {
       <StudioLocationSection />
 
       {/* CTA */}
-      <section className="relative z-20 overflow-hidden bg-[#040D1E] py-24 md:py-28">
+      <section className="relative z-20 overflow-hidden bg-[#040D1E] px-4 py-12 md:px-6 md:py-28">
         <img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover object-[80%_25%] opacity-40" />
         <div
           aria-hidden
           className="absolute inset-0 bg-linear-to-b from-[#040D1E]/85 via-[#071B38]/80 to-[#040D1E]"
         />
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <Reveal className="nvj-bento-card relative z-10 mx-auto max-w-4xl px-6 py-14 text-center md:px-14 md:py-16">
-          <span className="nvj-pill-eyebrow">
+        <Reveal className="nvj-bento-card relative z-10 mx-auto max-w-4xl px-5 py-9 text-center md:px-14 md:py-16">
+          <span className="nvj-pill-eyebrow px-3 py-1 text-[10px] sm:px-4.5 sm:py-1.5 sm:text-[11px]">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B] shadow-[0_0_8px_#FBC44B]" />
             Admissions Open
           </span>
-          <h2 className="mt-6 font-display text-3xl font-bold uppercase leading-tight tracking-[0.03em] text-white md:text-5xl">
+          <h2 className="mt-4 font-display text-2xl font-bold uppercase leading-tight tracking-[0.03em] text-white sm:mt-6 sm:text-3xl md:text-5xl">
             Your journey into <span className="text-gold-gradient">artistry</span> begins here.
           </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[15.5px] leading-relaxed text-slate-300">
+          <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-slate-300 sm:mt-5 sm:text-[15.5px]">
             Reserve your seat in the next batch. Our team will call you to guide you to the right course.
           </p>
-          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button asChild variant="gold" size="xl">
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-4">
+            <Button asChild variant="gold" size="xl" className="h-11 text-xs md:h-14 md:text-[13px]">
               <Link to="/register">Register Now</Link>
             </Button>
-            <Button asChild variant="goldOutline" size="xl">
+            <Button asChild variant="goldOutline" size="xl" className="h-11 text-xs md:h-14 md:text-[13px]">
               <Link to="/contact">Talk to us</Link>
             </Button>
           </div>
