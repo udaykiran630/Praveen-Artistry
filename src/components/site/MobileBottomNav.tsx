@@ -95,7 +95,6 @@ export function MobileBottomNav() {
 
   const fillPath = useTransform(springCx, (cx) => buildNotchFillPath(cx, barWidth));
   const strokePath = useTransform(springCx, (cx) => buildNotchStrokePath(cx, barWidth));
-  const bubbleLeft = useTransform(springCx, (cx) => cx - 22);
 
   const ActiveIcon = MOBILE_NAV_ITEMS[activeIndex]?.Icon ?? Home;
 
@@ -126,18 +125,18 @@ export function MobileBottomNav() {
 
       {/* Hopping Floating Golden Active Orb */}
       <motion.div
-        style={{ left: bubbleLeft, top: "3px" }}
-        className="pointer-events-none absolute z-20"
+        style={{ left: springCx, top: "3px" }}
+        className="pointer-events-none absolute z-20 -translate-x-1/2"
         aria-hidden="true"
       >
         <motion.div
           animate={hopControls}
           className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#040D1E] bg-linear-to-br from-[#FFE599] via-[#FBC44B] to-[#D99B26] text-[#040D1E] shadow-[0_6px_20px_rgba(251,196,75,0.55)]",
-            activeIndex === 2 && "nvj-slow-blink",
+            "flex items-center justify-center rounded-full border-2 border-[#040D1E] bg-linear-to-br from-[#FFE599] via-[#FBC44B] to-[#D99B26] text-[#040D1E] shadow-[0_6px_20px_rgba(251,196,75,0.55)]",
+            activeIndex === 2 ? "nvj-slow-blink h-12 w-12" : "h-11 w-11",
           )}
         >
-          <ActiveIcon className="h-4.5 w-4.5 stroke-[2.3]" />
+          <ActiveIcon className={cn("stroke-[2.3]", activeIndex === 2 ? "h-5.5 w-5.5" : "h-4.5 w-4.5")} />
         </motion.div>
       </motion.div>
 
@@ -165,11 +164,11 @@ export function MobileBottomNav() {
                   isActive
                     ? "translate-y-2 scale-75 opacity-0"
                     : isFeatured
-                      ? "nvj-slow-blink mb-0.5 h-7 w-7 rounded-full border border-[#FBC44B]/75 bg-[#FBC44B]/18 text-[#FBC44B]"
+                      ? "nvj-slow-blink -mt-2 h-10 w-10 rounded-full border border-[#FBC44B]/80 bg-[#0B2246] text-[#FBC44B]"
                       : "text-slate-300 group-hover:text-white",
                 )}
               >
-                <Icon className={cn(isFeatured && !isActive ? "h-3.5 w-3.5" : "h-4.5 w-4.5")} />
+                <Icon className={cn(isFeatured && !isActive ? "h-5.5 w-5.5 stroke-[2.1]" : "h-4.5 w-4.5")} />
               </span>
 
               <span
