@@ -12,6 +12,7 @@ import { GOOGLE_SHARE_URL, STUDIO_PHONE, telLink, whatsappLink } from "@/lib/bra
 import { EnquiryForm } from "./EnquiryForm";
 import { FooterWaveCanvas } from "./FooterWaveCanvas";
 import { InstagramIcon, WhatsAppIcon } from "./InstagramIcon";
+import { Logo } from "./SiteHeader";
 import { useSettings } from "./useSettings";
 
 const COURSE_LINKS = [
@@ -24,47 +25,6 @@ const COURSE_LINKS = [
 ] as const;
 
 const ENQUIRY_TOPICS = COURSE_LINKS.map((c) => c.label);
-
-function FooterMonogram() {
-  return (
-    <Link to="/" aria-label="Praveen Artistry home" className="inline-flex items-center gap-3 group">
-      <svg
-        viewBox="0 0 110 52"
-        className="h-11 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="paGoldSlash" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FDE68A" />
-            <stop offset="50%" stopColor="#F5B841" />
-            <stop offset="100%" stopColor="#C88A1E" />
-          </linearGradient>
-        </defs>
-        {/* Bold white P */}
-        <path
-          d="M10 44V12H27C34.5 12 39 16 39 22.5C39 29 34.5 33 27 33H17.5V44H10ZM17.5 26.8H26.2C29.8 26.8 31.8 25.1 31.8 22.5C31.8 19.9 29.8 18.2 26.2 18.2H17.5V26.8Z"
-          fill="#FFFFFF"
-        />
-        {/* Interlocking gold ribbon slash */}
-        <path
-          d="M36 44L52 12H60.5L44.5 44H36Z"
-          fill="url(#paGoldSlash)"
-        />
-        {/* Bold white A / Studio crest */}
-        <path
-          d="M52 44L66 12H74.5L88.5 44H80.2L77.3 36.8H63.2L60.3 44H52ZM65.6 30.6H74.9L70.25 19.2L65.6 30.6Z"
-          fill="#FFFFFF"
-        />
-        {/* Top-right 4-point star sparkle */}
-        <path
-          d="M93 5L94.7 10.3L100 12L94.7 13.7L93 19L91.3 13.7L86 12L91.3 10.3L93 5Z"
-          fill="#FDE047"
-        />
-      </svg>
-    </Link>
-  );
-}
 
 function SolidPhoneIcon({ className }: { className?: string }) {
   return (
@@ -129,7 +89,7 @@ export function SiteFooter() {
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Column 1: Logo, Tagline, Phone, Mail/Google Link, Social Pills */}
             <div className="lg:col-span-4">
-              <FooterMonogram />
+              <Logo imgClassName="h-11 md:h-12" />
               <p className="mt-5 max-w-[275px] text-[13.5px] leading-[1.65] text-slate-300/80">
                 Praveen Artistry Makeup School &amp; Studio — hands-on bridal, HD, party makeup, and professional hairstyling training.
               </p>

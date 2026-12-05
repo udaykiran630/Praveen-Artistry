@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import logoImg from "@/assets/logo.png";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -14,14 +15,17 @@ const NAV = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, imgClassName }: { className?: string; imgClassName?: string }) {
   return (
-    <Link to="/" className={cn("group flex flex-col leading-none", className)} aria-label="Praveen Artistry home">
-      <span className="font-display text-xl tracking-[0.28em] text-foreground md:text-[1.35rem]">PRAVEEN</span>
-      <span className="mt-1 flex items-center gap-2 text-[0.6rem] tracking-[0.55em] text-gold">
-        <span className="h-px w-4 bg-gold/70" />
-        ARTISTRY
-      </span>
+    <Link to="/" className={cn("group inline-flex items-center", className)} aria-label="Praveen Artistry home">
+      <img
+        src={logoImg}
+        alt="Praveen Artistry — Make-up School & Studio"
+        className={cn(
+          "h-9 w-auto object-contain transition-opacity duration-300 group-hover:opacity-90 md:h-11",
+          imgClassName,
+        )}
+      />
     </Link>
   );
 }
