@@ -107,20 +107,6 @@ function Hero() {
           </Button>
         </motion.div>
       </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8 }}
-        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2.5 md:flex"
-      >
-        <span className="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-slate-400">Scroll</span>
-        <motion.span
-          animate={{ scaleY: [0.3, 1, 0.3] }}
-          transition={{ duration: 2.4, repeat: Infinity }}
-          className="h-10 w-px origin-top bg-[#FBC44B]"
-        />
-      </motion.div>
     </section>
   );
 }
