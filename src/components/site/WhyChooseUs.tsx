@@ -14,7 +14,7 @@ const ITEMS = [
 export function WhyChooseUs() {
   return (
     <section
-      className="relative overflow-hidden border-y border-white/10 py-12 md:py-32"
+      className="relative overflow-hidden border-y border-white/10 py-10 md:py-16"
       style={{
         background: "radial-gradient(circle at 85% 20%, rgba(14, 41, 84, 0.72) 0%, rgba(7, 27, 56, 0.65) 50%, rgba(4, 13, 30, 0.45) 100%)",
       }}
@@ -26,7 +26,7 @@ export function WhyChooseUs() {
       />
       <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
         <SectionHeading align="center" eyebrow="Why Choose Us" title="An education in" accent="excellence." />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 md:mt-16 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 md:mt-10 lg:grid-cols-3">
           {ITEMS.map(({ Icon, title, text }, i) => (
             <Reveal
               key={title}

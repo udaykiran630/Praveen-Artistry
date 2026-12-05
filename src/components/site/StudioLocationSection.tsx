@@ -16,7 +16,7 @@ export function StudioLocationSection() {
   const s = useSettings();
 
   return (
-    <section className="relative overflow-hidden bg-transparent py-12 md:py-28">
+    <section className="relative overflow-hidden bg-transparent py-10 md:py-16">
       <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
       <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
         <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">

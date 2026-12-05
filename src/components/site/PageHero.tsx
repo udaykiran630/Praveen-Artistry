@@ -21,7 +21,7 @@ export function PageHero({
   return (
     <section
       ref={ref}
-      className="relative z-20 flex min-h-[54vh] items-center overflow-hidden border-b border-white/8 bg-[#040D1E] py-24 md:min-h-[60vh] md:py-28"
+      className="relative z-20 flex min-h-[38vh] items-center overflow-hidden border-b border-white/8 bg-[#040D1E] py-14 md:min-h-[46vh] md:py-20"
     >
       <motion.img
         src={image}

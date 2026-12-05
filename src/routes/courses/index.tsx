@@ -35,16 +35,16 @@ function CoursesPage() {
         image={heroImg}
       />
 
-      <section className="relative overflow-hidden bg-transparent py-20 md:py-28">
+      <section className="relative overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-8">
             <SectionHeading eyebrow="Curriculum" title="Choose your" accent="programme." />
             <Button asChild variant="gold" size="lg">
               <Link to="/register">Register Now</Link>
             </Button>
           </div>
-          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-7 md:mt-10 lg:grid-cols-3">
             {data.courses.map((c, i) => (
               <Reveal key={c.id} delay={(i % 3) * 0.08}>
                 <CourseCard course={c} index={i} />

@@ -38,9 +38,9 @@ function GalleryPage() {
         image={heroImg}
       />
 
-      <section className="relative overflow-hidden bg-transparent py-20 md:py-28">
+      <section className="relative overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
+        <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
           <div className="flex flex-wrap gap-3">
             <button
               type="button"

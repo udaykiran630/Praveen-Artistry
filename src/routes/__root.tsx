@@ -21,6 +21,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { GlobalParticleCanvas } from "@/components/site/GlobalParticleCanvas";
 import { PagePreloader } from "@/components/site/PagePreloader";
+import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 
 function NotFoundComponent() {
   return (
@@ -157,6 +158,7 @@ function RootComponent() {
       </main>
       {!isBackOffice && <SiteFooter />}
       {!isBackOffice && <WhatsAppFloat />}
+      {!isBackOffice && <MobileBottomNav />}
       <Toaster position="top-center" />
     </QueryClientProvider>
   );

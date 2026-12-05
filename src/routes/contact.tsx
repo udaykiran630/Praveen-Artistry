@@ -39,12 +39,12 @@ function ContactPage() {
         image={heroImg}
       />
 
-      <section className="relative overflow-hidden bg-transparent py-20 md:py-28">
+      <section className="relative overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto grid max-w-330 gap-12 px-5 lg:grid-cols-12 md:px-6">
-          <div className="space-y-6 lg:col-span-5">
+        <div className="relative z-10 mx-auto grid max-w-330 gap-8 px-4 lg:grid-cols-12 lg:gap-12 md:px-6">
+          <div className="min-w-0 space-y-5 lg:col-span-5 lg:space-y-6">
             <SectionHeading eyebrow="Get in touch" title="Visit or" accent="reach out." />
-            <div className="nvj-bento-card space-y-5 p-7 text-sm text-slate-300">
+            <div className="nvj-bento-card space-y-4 p-4 text-xs text-slate-300 sm:space-y-5 sm:p-7 sm:text-sm">
               <div className="flex items-start gap-3.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#FBC44B]" />
                 <div>

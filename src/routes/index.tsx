@@ -51,7 +51,7 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="relative z-20 flex min-h-0 items-center overflow-hidden border-b border-white/10 bg-[#040D1E] pb-8 pt-4 md:min-h-[88svh] md:py-28"
+      className="relative z-20 flex min-h-0 items-center overflow-hidden border-b border-white/10 bg-[#040D1E] pb-8 pt-4 md:min-h-[80svh] md:py-20"
     >
       {/* Desktop full-bleed hero image */}
       <motion.img
@@ -143,9 +143,9 @@ function Home() {
       <Hero />
 
       {/* Intro */}
-      <section className="relative overflow-hidden bg-transparent py-12 md:py-32">
+      <section className="relative overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto grid max-w-330 items-center gap-7 px-4 md:grid-cols-12 md:gap-14 md:px-6">
+        <div className="relative z-10 mx-auto grid max-w-330 items-center gap-7 px-4 md:grid-cols-12 md:gap-12 md:px-6">
           <Reveal className="min-w-0 md:col-span-5">
             <div className="frame-gold relative z-20">
               <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="eager" decoding="async" className="aspect-4/3 w-full object-cover sm:aspect-4/5" />
@@ -172,7 +172,7 @@ function Home() {
       </section>
 
       {/* Courses */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-12 md:py-32">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div
           aria-hidden
@@ -187,7 +187,7 @@ function Home() {
               </Button>
             </Reveal>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-7 md:mt-14 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-7 md:mt-10 lg:grid-cols-3">
             {data.courses.map((c, i) => (
               <Reveal key={c.id} delay={(i % 3) * 0.03}>
                 <CourseCard course={c} index={i} />
@@ -202,7 +202,7 @@ function Home() {
       <StudioServicesSection />
 
       {gallery && gallery.length > 0 && (
-        <section className="relative overflow-hidden bg-transparent py-12 md:py-32">
+        <section className="relative overflow-hidden bg-transparent py-10 md:py-16">
           <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
           <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-8">
@@ -211,7 +211,7 @@ function Home() {
                 <Link to="/gallery">View full gallery</Link>
               </Button>
             </div>
-            <div className="mt-8 md:mt-14">
+            <div className="mt-8 md:mt-10">
               <GalleryGrid items={gallery.slice(0, 6)} />
             </div>
           </div>
@@ -222,7 +222,7 @@ function Home() {
 
       {testimonials && testimonials.length > 0 && (
         <section
-          className="relative overflow-hidden border-y border-[#FBC44B]/20 py-24"
+          className="relative overflow-hidden border-y border-[#FBC44B]/20 py-10 md:py-16"
           style={{
             background: "radial-gradient(circle at 50% 15%, rgba(13, 35, 76, 0.72) 0%, rgba(7, 27, 56, 0.65) 45%, rgba(4, 13, 30, 0.45) 100%)",
           }}
@@ -245,7 +245,7 @@ function Home() {
       <StudioLocationSection />
 
       {/* CTA */}
-      <section className="relative z-20 overflow-hidden bg-[#040D1E] px-4 py-12 md:px-6 md:py-28">
+      <section className="relative z-20 overflow-hidden bg-[#040D1E] px-4 py-10 md:px-6 md:py-16">
         <img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover object-[80%_25%] opacity-40" />
         <div
           aria-hidden

@@ -62,13 +62,13 @@ function Classes() {
             key={course.id}
             id={course.slug}
             className={cn(
-              "relative scroll-mt-36 overflow-hidden py-24 md:py-28",
+              "relative scroll-mt-36 overflow-hidden py-10 md:py-16",
               flip ? "border-y border-white/10 bg-[#071B38]/65" : "bg-transparent",
             )}
           >
             <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-            <div className="relative z-10 mx-auto grid max-w-330 gap-14 px-5 md:grid-cols-12 md:px-6">
-              <Reveal className={cn("md:col-span-5", flip && "md:order-2 md:col-start-8")}>
+            <div className="relative z-10 mx-auto grid max-w-330 gap-8 px-4 md:grid-cols-12 md:gap-12 md:px-6">
+              <Reveal className={cn("min-w-0 md:col-span-5", flip && "md:order-2 md:col-start-8")}>
                 <div className="frame-gold sticky top-36">
                   <img src={courseImage(course)} alt={course.title} loading="lazy" className="aspect-4/5 w-full object-cover object-[center_25%]" />
                   <span className="absolute left-5 top-5 inline-flex items-center rounded-full border border-[#FBC44B]/45 bg-[#040D1E]/85 px-3.5 py-1 font-display text-sm font-bold tracking-[0.12em] text-[#FBC44B] backdrop-blur-md">

@@ -39,10 +39,10 @@ function RegisterPage() {
         image={heroImg}
       />
 
-      <section className="relative overflow-hidden bg-transparent py-20 md:py-28">
+      <section className="relative overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto max-w-4xl px-5 md:px-6">
-          <div className="nvj-bento-card p-7 md:p-12">
+        <div className="relative z-10 mx-auto max-w-4xl px-4 md:px-6">
+          <div className="nvj-bento-card p-5 md:p-10">
             <RegistrationForm
               courses={data.courses}
               batches={data.batches}

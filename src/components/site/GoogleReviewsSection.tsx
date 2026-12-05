@@ -146,7 +146,7 @@ export function GoogleReviewsSection({ items = [] }: { items?: Testimonial[] }) 
 
   return (
     <section
-      className="relative overflow-hidden border-y border-[#FBC44B]/20 py-12 md:py-28"
+      className="relative overflow-hidden border-y border-[#FBC44B]/20 py-10 md:py-16"
       style={{
         background:
           "radial-gradient(circle at 50% 15%, rgba(13, 35, 76, 0.72) 0%, rgba(7, 27, 56, 0.65) 45%, rgba(4, 13, 30, 0.45) 100%)",
@@ -199,7 +199,7 @@ export function GoogleReviewsSection({ items = [] }: { items?: Testimonial[] }) 
         </div>
 
         <div
-          className="nvj-marquee-viewport mt-7 overflow-hidden py-2 md:mt-12 md:py-3"
+          className="nvj-marquee-viewport mt-7 overflow-hidden py-2 md:mt-9 md:py-3"
           style={{
             maskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
             WebkitMaskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",

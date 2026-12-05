@@ -62,7 +62,7 @@ const STUDIO_SERVICES = [
 
 export function StudioServicesSection() {
   return (
-    <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-12 md:py-32">
+    <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-10 md:py-16">
       <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
       <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-8">
@@ -82,7 +82,7 @@ export function StudioServicesSection() {
           </Reveal>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 md:mt-14 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 md:mt-10 lg:grid-cols-3">
           {STUDIO_SERVICES.map(({ Icon, badge, title, description, to, hash }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.08} className="nvj-bento-card group flex flex-col justify-between p-4 sm:p-7 md:p-8">
               <div>

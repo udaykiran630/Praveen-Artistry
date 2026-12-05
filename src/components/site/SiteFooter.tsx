@@ -85,7 +85,7 @@ export function SiteFooter() {
         <FooterWaveCanvas />
 
         {/* Main Footer Content */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 pb-8 pt-14 md:px-10 md:pt-16">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pb-28 pt-12 md:px-10 md:pt-16 lg:pb-8">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Column 1: Logo, Tagline, Phone, Mail/Google Link, Social Pills */}
             <div className="lg:col-span-4">
