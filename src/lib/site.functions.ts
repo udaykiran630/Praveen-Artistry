@@ -230,7 +230,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phone_primary: "+91 80192 08036",
   phone_secondary: "+91 98488 99933",
   whatsapp: "918019208036",
-  email: null,
+  email: "praveencm004@gmail.com",
   instagram_url: "https://www.instagram.com/mana_praveen/",
   address: "Opp. Temple Street Park, Venkateswara Nagar, Rajamahendravaram",
   map_query: "https://share.google/OsI2twceYCNYPvWOy",

@@ -29,6 +29,7 @@ export const GALLERY_CATEGORIES = [
 
 export const DEFAULT_WHATSAPP = "918019208036";
 export const STUDIO_PHONE = "+91 80192 08036";
+export const STUDIO_EMAIL = "praveencm004@gmail.com";
 export const GOOGLE_SHARE_URL = "https://share.google/OsI2twceYCNYPvWOy";
 
 export function whatsappLink(number: string | null | undefined, text: string) {

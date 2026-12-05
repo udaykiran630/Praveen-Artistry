@@ -54,8 +54,9 @@ function About() {
         image={hairImg}
       />
 
-      <section className="py-28 md:py-36">
-        <div className="mx-auto grid max-w-7xl items-start gap-16 px-5 md:grid-cols-12 md:px-8">
+      <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-32">
+        <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
+        <div className="relative z-10 mx-auto grid max-w-[1320px] items-start gap-14 px-5 md:grid-cols-12 md:px-6">
           <Reveal className="md:col-span-5">
             <div className="frame-gold relative z-0">
               <img
@@ -67,9 +68,9 @@ function About() {
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <SectionHeading eyebrow="The Artist" title="Praveen" accent="Kumar." />
-            <Reveal delay={0.1} className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <Reveal delay={0.1} className="mt-8 space-y-5 text-base leading-[1.8] text-slate-300 md:text-lg">
               <p>
-                Praveen Kumar is the founder of <span className="text-foreground">Praveen Artistry Makeup School &amp; Studio</span> — a
+                Praveen Kumar is the founder of <span className="font-semibold text-white">Praveen Artistry Makeup School &amp; Studio</span> — a
                 studio for professional makeup and a school for those who want to make beauty their career.
               </p>
               <p>
@@ -92,23 +93,26 @@ function About() {
         </div>
       </section>
 
-      <section className="bg-surface py-28 md:py-36">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="grid gap-16 md:grid-cols-12">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38] py-24 md:py-32">
+        <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
+        <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-6">
+          <div className="grid gap-14 md:grid-cols-12">
             <div className="md:col-span-5">
               <SectionHeading eyebrow="Philosophy" title="How we" accent="teach & create." />
-              <Reveal delay={0.1} className="mt-12 overflow-hidden">
+              <Reveal delay={0.1} className="frame-gold mt-10">
                 <img src={trainingImg} alt="Trainee applying eyeshadow on a model during a class" loading="lazy" className="aspect-[4/3] w-full object-cover" />
               </Reveal>
             </div>
-            <div className="md:col-span-6 md:col-start-7">
+            <div className="space-y-5 md:col-span-6 md:col-start-7">
               {PILLARS.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.1} className="border-b border-border py-10 first:pt-0">
-                  <div className="flex gap-8">
-                    <span className="font-accent-italic text-3xl text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <Reveal key={p.title} delay={i * 0.08} className="nvj-bento-card p-7">
+                  <div className="flex gap-6">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#FBC44B]/30 bg-[#FBC44B]/12 font-display text-sm font-bold text-[#FBC44B]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <div>
-                      <h3 className="font-display text-2xl">{p.title}</h3>
-                      <p className="mt-3 leading-relaxed text-muted-foreground">{p.text}</p>
+                      <h3 className="font-display text-xl font-bold uppercase tracking-[0.03em] text-white">{p.title}</h3>
+                      <p className="mt-2.5 text-[14.5px] leading-[1.75] text-slate-300">{p.text}</p>
                     </div>
                   </div>
                 </Reveal>

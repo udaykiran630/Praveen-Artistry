@@ -8,25 +8,36 @@ export function CourseCard({ course, index }: { course: Course; index: number })
     <Link
       to="/courses/$slug"
       params={{ slug: course.slug }}
-      className="group relative block overflow-hidden bg-card"
+      className="nvj-bento-card group flex flex-col"
     >
-      <div className="aspect-[4/5] overflow-hidden">
+      <div className="relative aspect-[4/5] overflow-hidden">
         <img
           src={courseImage(course)}
           alt={course.title}
           loading="lazy"
-          className="h-full w-full object-cover object-[center_25%] transition-transform duration-[1.6s] ease-out group-hover:scale-105"
+          className="h-full w-full object-cover object-[center_25%] transition-transform duration-700 ease-out group-hover:scale-105"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#040D1E] via-[#040D1E]/35 to-transparent" />
+        <span className="absolute left-5 top-5 inline-flex items-center rounded-full border border-[#FBC44B]/40 bg-[#040D1E]/80 px-3 py-1 font-display text-[11px] font-bold tracking-[0.14em] text-[#FBC44B] backdrop-blur-md">
+          {String(index + 1).padStart(2, "0")}
+        </span>
       </div>
-      <div className="absolute inset-0 bg-veil-bottom" />
-      <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-        <p className="font-accent-italic text-lg text-gold">{String(index + 1).padStart(2, "0")}</p>
-        <h3 className="mt-1 font-display text-2xl leading-tight text-foreground">{course.title}</h3>
-        <div className="mt-4 flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors group-hover:text-gold">
-          View course <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <div className="relative z-10 flex flex-1 flex-col justify-between p-6 md:p-7">
+        <div>
+          <h3 className="font-display text-xl font-bold uppercase tracking-[0.03em] text-white transition-colors group-hover:text-[#FBC44B]">
+            {course.title}
+          </h3>
+          {course.tagline && (
+            <p className="mt-2.5 text-[14px] leading-relaxed text-slate-300/85 line-clamp-2">
+              {course.tagline}
+            </p>
+          )}
+        </div>
+        <div className="mt-5 inline-flex items-center gap-2 font-display text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#FBC44B]">
+          View course{" "}
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </div>
       </div>
-      <div className="pointer-events-none absolute inset-0 border border-gold/0 transition-colors duration-700 group-hover:border-gold/50" />
     </Link>
   );
 }

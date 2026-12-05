@@ -40,10 +40,14 @@ function Classes() {
         image={heroImg}
       />
 
-      <nav aria-label="Courses" className="sticky top-[60px] z-30 border-y border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl gap-8 overflow-x-auto px-5 py-4 md:px-8">
+      <nav aria-label="Courses" className="sticky top-[68px] z-30 border-y border-white/10 bg-[#071B38]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1320px] gap-4 overflow-x-auto px-5 py-3.5 md:px-6">
           {data.courses.map((c) => (
-            <a key={c.id} href={`#${c.slug}`} className="whitespace-nowrap text-[0.68rem] uppercase tracking-[0.22em] text-muted-foreground hover:text-gold">
+            <a
+              key={c.id}
+              href={`#${c.slug}`}
+              className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 transition-colors hover:border-[#FBC44B]/50 hover:text-[#FBC44B]"
+            >
               {c.title.replace(" Course", "")}
             </a>
           ))}
@@ -54,33 +58,50 @@ function Classes() {
         const batches = data.batches.filter((b) => b.course_id === course.id);
         const flip = i % 2 === 1;
         return (
-          <section key={course.id} id={course.slug} className={cn("scroll-mt-32 py-24 md:py-32", flip && "bg-surface")}>
-            <div className="mx-auto grid max-w-7xl gap-14 px-5 md:grid-cols-12 md:px-8">
+          <section
+            key={course.id}
+            id={course.slug}
+            className={cn(
+              "relative scroll-mt-36 overflow-hidden py-24 md:py-28",
+              flip ? "border-y border-white/10 bg-[#071B38]" : "bg-[#040D1E]",
+            )}
+          >
+            <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
+            <div className="relative z-10 mx-auto grid max-w-[1320px] gap-14 px-5 md:grid-cols-12 md:px-6">
               <Reveal className={cn("md:col-span-5", flip && "md:order-2 md:col-start-8")}>
-                <div className="sticky top-36 overflow-hidden">
+                <div className="frame-gold sticky top-36">
                   <img src={courseImage(course)} alt={course.title} loading="lazy" className="aspect-[4/5] w-full object-cover object-[center_25%]" />
-                  <span className="absolute left-5 top-5 font-accent-italic text-5xl text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="absolute left-5 top-5 inline-flex items-center rounded-full border border-[#FBC44B]/45 bg-[#040D1E]/85 px-3.5 py-1 font-display text-sm font-bold tracking-[0.12em] text-[#FBC44B] backdrop-blur-md">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
               </Reveal>
               <div className={cn("md:col-span-6", flip ? "md:order-1 md:col-start-1" : "md:col-start-7")}>
                 <Reveal>
-                  <p className="eyebrow">Course {String(i + 1).padStart(2, "0")}</p>
-                  <h2 className="mt-4 font-display text-4xl leading-tight md:text-5xl">{course.title}</h2>
-                  {course.tagline && <p className="mt-4 font-accent-italic text-2xl text-gold">{course.tagline}</p>}
-                  {course.overview && <p className="mt-6 leading-relaxed text-muted-foreground">{course.overview}</p>}
+                  <span className="nvj-pill-eyebrow">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FBC44B]" />
+                    Course {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="mt-5 font-display text-3xl font-bold uppercase leading-tight tracking-[0.03em] text-white md:text-4xl">
+                    {course.title}
+                  </h2>
+                  {course.tagline && (
+                    <p className="mt-3 text-lg font-medium text-[#FBC44B]">{course.tagline}</p>
+                  )}
+                  {course.overview && <p className="mt-5 leading-[1.8] text-slate-300">{course.overview}</p>}
                 </Reveal>
 
-                <Reveal delay={0.1} className="mt-10">
+                <Reveal delay={0.1} className="mt-9">
                   <CourseFacts course={course} batches={batches} />
                 </Reveal>
 
                 {course.outcomes.length > 0 && (
-                  <Reveal delay={0.1} className="mt-12">
-                    <h3 className="eyebrow">What you'll learn</h3>
-                    <ul className="mt-6 space-y-4">
+                  <Reveal delay={0.1} className="nvj-bento-card mt-9 p-6 md:p-7">
+                    <h3 className="eyebrow">What you&apos;ll learn</h3>
+                    <ul className="mt-5 space-y-3.5">
                       {course.outcomes.map((o) => (
-                        <li key={o} className="flex gap-4 text-foreground/90">
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-gold" />
+                        <li key={o} className="flex gap-3.5 text-slate-200">
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-[#FBC44B]" />
                           <span>{o}</span>
                         </li>
                       ))}
@@ -89,12 +110,12 @@ function Classes() {
                 )}
 
                 {course.syllabus.length > 0 && (
-                  <Reveal delay={0.1} className="mt-12">
+                  <Reveal delay={0.1} className="nvj-bento-card mt-6 p-6 md:p-7">
                     <h3 className="eyebrow">Syllabus</h3>
-                    <ol className="mt-6 grid gap-x-8 sm:grid-cols-2">
+                    <ol className="mt-5 grid gap-x-8 sm:grid-cols-2">
                       {course.syllabus.map((m, k) => (
-                        <li key={m} className="flex gap-4 border-b border-border py-3 text-sm text-muted-foreground">
-                          <span className="font-accent-italic text-base text-gold">{String(k + 1).padStart(2, "0")}</span>
+                        <li key={m} className="flex gap-3.5 border-b border-white/[0.08] py-3 text-sm text-slate-300">
+                          <span className="font-display text-xs font-bold text-[#FBC44B]">{String(k + 1).padStart(2, "0")}</span>
                           {m}
                         </li>
                       ))}
@@ -102,7 +123,7 @@ function Classes() {
                   </Reveal>
                 )}
 
-                <Reveal delay={0.1} className="mt-12 flex flex-col gap-4 sm:flex-row">
+                <Reveal delay={0.1} className="mt-10 flex flex-col gap-4 sm:flex-row">
                   <Button asChild variant="gold" size="xl">
                     <Link to="/register" search={{ course: course.slug }}>Enquire Now</Link>
                   </Button>

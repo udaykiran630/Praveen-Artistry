@@ -16,11 +16,14 @@ export function CourseFacts({ course, batches }: { course: Course; batches: Batc
     { label: "Batches", value: batchSummary(batches) },
   ];
   return (
-    <dl className="grid grid-cols-1 gap-px bg-border sm:grid-cols-3">
+    <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {facts.map((f) => (
-        <div key={f.label} className="bg-background p-5">
+        <div
+          key={f.label}
+          className="rounded-[12px] border border-white/[0.09] bg-[#0B2246]/65 p-5 backdrop-blur-md transition-colors hover:border-[#FBC44B]/40"
+        >
           <dt className="eyebrow">{f.label}</dt>
-          <dd className="mt-2 font-display text-lg text-foreground">{f.value}</dd>
+          <dd className="mt-2 font-display text-base font-semibold text-white">{f.value}</dd>
         </div>
       ))}
     </dl>

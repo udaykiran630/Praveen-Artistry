@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { GOOGLE_SHARE_URL, STUDIO_PHONE, telLink, whatsappLink } from "@/lib/brand";
+import { GOOGLE_SHARE_URL, STUDIO_EMAIL, STUDIO_PHONE, telLink, whatsappLink } from "@/lib/brand";
 import { EnquiryForm } from "./EnquiryForm";
 import { FooterWaveCanvas } from "./FooterWaveCanvas";
 import { InstagramIcon, WhatsAppIcon } from "./InstagramIcon";
@@ -96,36 +96,34 @@ export function SiteFooter() {
 
               <ul className="mt-6 space-y-3 text-[13.5px] text-slate-200/95">
                 <li className="flex items-center gap-3">
-                  <SolidPhoneIcon className="h-4 w-4 shrink-0 text-[#F5B841]" />
+                  <SolidPhoneIcon className="h-4 w-4 shrink-0 text-[#FBC44B]" />
                   <a
                     href={telLink(STUDIO_PHONE)}
-                    className="transition-colors hover:text-[#F5B841]"
+                    className="transition-colors hover:text-[#FBC44B]"
                   >
                     {STUDIO_PHONE}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <SolidMailIcon className="h-4 w-4 shrink-0 text-[#F5B841]" />
+                  <SolidMailIcon className="h-4 w-4 shrink-0 text-[#FBC44B]" />
+                  <a
+                    href={`mailto:${s.email || STUDIO_EMAIL}`}
+                    className="transition-colors hover:text-[#FBC44B]"
+                  >
+                    {s.email || STUDIO_EMAIL}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <GooglePinIcon className="h-4 w-4 shrink-0 text-[#FBC44B]" />
                   <a
                     href={GOOGLE_SHARE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="break-all transition-colors hover:text-[#F5B841]"
+                    className="break-all transition-colors hover:text-[#FBC44B]"
                   >
                     {GOOGLE_SHARE_URL}
                   </a>
                 </li>
-                {s.email && (
-                  <li className="flex items-center gap-3">
-                    <SolidMailIcon className="h-4 w-4 shrink-0 text-[#F5B841]" />
-                    <a
-                      href={`mailto:${s.email}`}
-                      className="transition-colors hover:text-[#F5B841]"
-                    >
-                      {s.email}
-                    </a>
-                  </li>
-                )}
               </ul>
 
               {/* 3 Circular Glass Social Buttons */}

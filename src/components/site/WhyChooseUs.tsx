@@ -13,15 +13,33 @@ const ITEMS = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-28 md:py-36">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <section
+      className="relative overflow-hidden border-y border-white/10 py-24 md:py-32"
+      style={{
+        background: "radial-gradient(circle at 85% 20%, #0E2954 0%, #071B38 50%, #040D1E 100%)",
+      }}
+    >
+      <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#FBC44B]/10 blur-[110px]"
+      />
+      <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-6">
         <SectionHeading align="center" eyebrow="Why Choose Us" title="An education in" accent="excellence." />
-        <div className="mt-20 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ITEMS.map(({ Icon, title, text }, i) => (
-            <Reveal key={title} delay={(i % 3) * 0.1} className="group bg-background p-10 transition-colors duration-500 hover:bg-surface">
-              <Icon className="h-12 w-12 text-gold transition-transform duration-500 group-hover:-translate-y-1" />
-              <h3 className="mt-8 font-display text-2xl text-foreground">{title}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            <Reveal
+              key={title}
+              delay={(i % 3) * 0.08}
+              className="nvj-bento-card group p-7 md:p-8"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-[#FBC44B]/30 bg-[#FBC44B]/12 text-[#FBC44B] shadow-[0_4px_14px_rgba(0,0,0,0.2)] transition-transform duration-300 group-hover:-translate-y-1">
+                <Icon className="h-7 w-7" />
+              </div>
+              <h3 className="mt-6 font-display text-lg font-bold uppercase tracking-[0.03em] text-white">
+                {title}
+              </h3>
+              <p className="mt-3 text-[14.5px] leading-[1.75] text-slate-300">{text}</p>
             </Reveal>
           ))}
         </div>
