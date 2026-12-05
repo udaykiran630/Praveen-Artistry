@@ -29,9 +29,13 @@ export function PageHero({
         src={image}
         alt=""
         style={{ y }}
-        className="absolute inset-0 h-[120%] w-full object-cover object-[center_30%] opacity-25 mix-blend-screen"
+        className="absolute inset-0 h-[120%] w-full object-cover object-[center_25%] opacity-55"
       />
-      <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-b from-[#040D1E]/65 via-[#071B38]/60 to-[#040D1E]/95"
+      />
+      <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0 opacity-60" />
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-[-100px] h-[340px] w-[600px] -translate-x-1/2 rounded-full bg-[#FBC44B]/12 blur-[100px]"

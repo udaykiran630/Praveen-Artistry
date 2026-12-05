@@ -55,18 +55,16 @@ function Hero() {
         src={heroImg}
         alt="Bride with luxurious bridal makeup and gold jewellery"
         style={{ y, scale }}
-        className="absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-45"
+        className="absolute inset-0 h-full w-full object-cover object-[72%_20%] opacity-100"
       />
-      <div className="absolute inset-0 bg-veil" />
-      <div className="absolute inset-0 bg-veil-bottom" />
-      <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
+      {/* Left-side editorial gradient behind headline while keeping the bride portrait 100% clear */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-12 -top-24 h-[480px] w-[480px] rounded-full bg-[#1D1A8B]/40 blur-[100px]"
+        className="absolute inset-0 bg-gradient-to-r from-[#040D1E]/90 via-[#040D1E]/45 via-38% to-transparent to-62%"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[#FBC44B]/10 blur-[110px]"
+        className="absolute inset-0 bg-gradient-to-t from-[#040D1E]/90 via-transparent via-22% to-transparent"
       />
 
       <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-[1320px] px-5 md:px-6">
@@ -234,7 +232,7 @@ function Home() {
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-28">
-        <img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover object-[80%_center] opacity-20" />
+        <img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover object-[80%_25%] opacity-40" />
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-b from-[#040D1E]/85 via-[#071B38]/80 to-[#040D1E]"

@@ -40,7 +40,7 @@ function Classes() {
         image={heroImg}
       />
 
-      <nav aria-label="Courses" className="sticky top-[68px] z-30 border-y border-white/10 bg-[#071B38]/92 backdrop-blur-md">
+      <nav aria-label="Courses" className="sticky top-[74px] z-30 border-y border-white/10 bg-[#071B38]/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] gap-4 overflow-x-auto px-5 py-3.5 md:px-6">
           {data.courses.map((c) => (
             <a
