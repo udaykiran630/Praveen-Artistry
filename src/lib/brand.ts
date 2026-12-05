@@ -30,7 +30,12 @@ export const GALLERY_CATEGORIES = [
 export const DEFAULT_WHATSAPP = "918019208036";
 export const STUDIO_PHONE = "+91 80192 08036";
 export const STUDIO_EMAIL = "praveencm004@gmail.com";
-export const GOOGLE_SHARE_URL = "https://share.google/OsI2twceYCNYPvWOy";
+export const GOOGLE_SHARE_URL = "https://share.google/b72T7orkxGFT1ql5U";
+export const STUDIO_ADDRESS =
+  "81-21-8, Opposite Temple Street Park, Venkateswara Nagar, Rajamahendravaram, Andhra Pradesh 533101";
+export const STUDIO_HOURS = "Mon – Sun: 7:00 AM – 9:00 PM";
+export const GOOGLE_MAPS_EMBED_URL =
+  "https://www.google.com/maps?q=Praveen+Artistry+Makeup+School+%26+Studio,+81-21-8,+Opposite+Temple+Street+Park,+Venkateswara+Nagar,+Rajamahendravaram,+Andhra+Pradesh+533101&output=embed";
 
 export function whatsappLink(number: string | null | undefined, text: string) {
   const n = (number || DEFAULT_WHATSAPP).replace(/[^0-9]/g, "");

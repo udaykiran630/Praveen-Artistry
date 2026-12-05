@@ -215,8 +215,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   whatsapp: "918019208036",
   email: "praveencm004@gmail.com",
   instagram_url: "https://www.instagram.com/mana_praveen/",
-  address: "Opp. Temple Street Park, Venkateswara Nagar, Rajamahendravaram",
-  map_query: "https://share.google/OsI2twceYCNYPvWOy",
+  address: "81-21-8, Opposite Temple Street Park, Venkateswara Nagar, Rajamahendravaram, Andhra Pradesh 533101",
+  map_query: "https://share.google/b72T7orkxGFT1ql5U",
   artist_photo_url: null,
   updated_at: "2026-11-21T06:17:04.616701+00:00",
 };

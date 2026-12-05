@@ -16,7 +16,7 @@ export function WhyChooseUs() {
     <section
       className="relative overflow-hidden border-y border-white/10 py-24 md:py-32"
       style={{
-        background: "radial-gradient(circle at 85% 20%, #0E2954 0%, #071B38 50%, #040D1E 100%)",
+        background: "radial-gradient(circle at 85% 20%, rgba(14, 41, 84, 0.72) 0%, rgba(7, 27, 56, 0.65) 50%, rgba(4, 13, 30, 0.45) 100%)",
       }}
     >
       <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />

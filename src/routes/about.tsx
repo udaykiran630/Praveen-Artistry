@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import hdImg from "@/assets/course-hd.jpg";
 import trainingImg from "@/assets/course-basic.jpg";
@@ -7,8 +8,12 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
+import { StudioServicesSection } from "@/components/site/StudioServicesSection";
+import { GoogleReviewsSection } from "@/components/site/GoogleReviewsSection";
+import { StudioLocationSection } from "@/components/site/StudioLocationSection";
 import { useSettings } from "@/components/site/useSettings";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
+import { testimonialsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -45,6 +50,7 @@ const PILLARS = [
 
 function About() {
   const s = useSettings();
+  const { data: testimonials } = useQuery(testimonialsQuery);
   return (
     <>
       <PageHero
@@ -54,11 +60,11 @@ function About() {
         image={hairImg}
       />
 
-      <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-32">
+      <section className="relative overflow-hidden bg-transparent py-24 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto grid max-w-330 items-start gap-14 px-5 md:grid-cols-12 md:px-6">
           <Reveal className="md:col-span-5">
-            <div className="frame-gold relative z-0">
+            <div className="frame-gold relative z-20">
               <img
                 src={s.artistPhoto ?? hdImg}
                 alt={s.artistPhoto ? "Praveen Kumar, founder of Praveen Artistry" : "Flawless HD makeup finish"}
@@ -93,7 +99,7 @@ function About() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38] py-24 md:py-32">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-24 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
           <div className="grid gap-14 md:grid-cols-12">
@@ -123,6 +129,12 @@ function About() {
       </section>
 
       <WhyChooseUs />
+
+      <StudioServicesSection />
+
+      <GoogleReviewsSection items={testimonials ?? []} />
+
+      <StudioLocationSection />
     </>
   );
 }

@@ -286,7 +286,7 @@ export function SiteFooter() {
         type="button"
         onClick={() => setEnquiryOpen(true)}
         aria-label="Open Quick Enquiry"
-        className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 cursor-pointer items-center gap-2 rounded-r-md bg-linear-to-b from-[#FDE047] via-[#F5B841] to-[#E59E1B] px-2 py-4 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0A0F1E] shadow-[0_0_24px_rgba(245,184,65,0.45)] transition-transform duration-300 hover:translate-x-0.5 sm:flex"
+        className="fixed left-0 top-[62%] z-40 hidden -translate-y-1/2 cursor-pointer items-center gap-2 rounded-r-md bg-linear-to-b from-[#FDE047] via-[#F5B841] to-[#E59E1B] px-1.5 py-3.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0A0F1E] shadow-[0_0_24px_rgba(245,184,65,0.45)] transition-transform duration-300 hover:translate-x-0.5 sm:flex"
         style={{ writingMode: "vertical-rl" }}
       >
         <Mail className="h-3.5 w-3.5 rotate-90 stroke-[2.2]" />

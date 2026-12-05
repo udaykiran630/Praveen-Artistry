@@ -8,9 +8,9 @@ export function CourseCard({ course, index }: { course: Course; index: number })
     <Link
       to="/courses/$slug"
       params={{ slug: course.slug }}
-      className="nvj-bento-card group flex flex-col"
+      className="nvj-bento-card group relative z-20 flex flex-col"
     >
-      <div className="relative aspect-4/5 overflow-hidden">
+      <div className="relative z-20 aspect-4/5 overflow-hidden bg-[#040D1E]">
         <img
           src={courseImage(course)}
           alt={course.title}

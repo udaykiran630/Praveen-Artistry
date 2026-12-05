@@ -19,17 +19,13 @@ export function PageHero({
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[54vh] items-center overflow-hidden border-b border-white/8 py-24 md:min-h-[60vh] md:py-28"
-      style={{
-        background:
-          "radial-gradient(100% 80% at 50% 0%, rgba(16, 44, 87, 0.85) 0%, rgba(7, 27, 56, 0.96) 55%, #040D1E 100%)",
-      }}
+      className="relative z-20 flex min-h-[54vh] items-center overflow-hidden border-b border-white/8 bg-[#040D1E] py-24 md:min-h-[60vh] md:py-28"
     >
       <motion.img
         src={image}
         alt=""
         style={{ y }}
-        className="absolute inset-0 h-[120%] w-full object-cover object-[center_25%] opacity-55"
+        className="absolute inset-0 h-[120%] w-full object-cover object-[center_25%] opacity-60"
       />
       <div
         aria-hidden

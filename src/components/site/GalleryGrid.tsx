@@ -44,7 +44,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, delay: Math.min(idx, 8) * 0.04 }}
             onClick={() => setOpen(idx)}
-            className="nvj-bento-card group relative mb-5 block w-full break-inside-avoid text-left"
+            className="nvj-bento-card group relative z-20 mb-5 block w-full break-inside-avoid bg-[#040D1E] text-left"
             aria-label={`Open ${item.caption || labelFor(item.category)} photo`}
           >
             <img

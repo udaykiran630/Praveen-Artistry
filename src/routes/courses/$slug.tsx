@@ -48,7 +48,7 @@ function CourseDetailPage() {
         image={image}
       />
 
-      <section className="relative overflow-hidden bg-[#040D1E] py-20 md:py-28">
+      <section className="relative overflow-hidden bg-transparent py-20 md:py-28">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
           <Link

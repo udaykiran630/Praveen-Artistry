@@ -39,7 +39,7 @@ function RegisterPage() {
         image={heroImg}
       />
 
-      <section className="relative overflow-hidden bg-[#040D1E] py-20 md:py-28">
+      <section className="relative overflow-hidden bg-transparent py-20 md:py-28">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-4xl px-5 md:px-6">
           <div className="nvj-bento-card p-7 md:p-12">

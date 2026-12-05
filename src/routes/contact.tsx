@@ -6,8 +6,9 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/InstagramIcon";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { StudioLocationSection } from "@/components/site/StudioLocationSection";
 import { useSettings } from "@/components/site/useSettings";
-import { GOOGLE_SHARE_URL, STUDIO_EMAIL, STUDIO_PHONE, telLink, whatsappLink } from "@/lib/brand";
+import { GOOGLE_SHARE_URL, STUDIO_ADDRESS, STUDIO_EMAIL, STUDIO_PHONE, telLink, whatsappLink } from "@/lib/brand";
 import { coursesQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/contact")({
@@ -38,7 +39,7 @@ function ContactPage() {
         image={heroImg}
       />
 
-      <section className="relative overflow-hidden bg-[#040D1E] py-20 md:py-28">
+      <section className="relative overflow-hidden bg-transparent py-20 md:py-28">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto grid max-w-330 gap-12 px-5 lg:grid-cols-12 md:px-6">
           <div className="space-y-6 lg:col-span-5">
@@ -65,14 +66,15 @@ function ContactPage() {
               <div className="flex items-start gap-3.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FBC44B]" />
                 <div>
-                  <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-white">Studio Profile</p>
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-white">Studio Address</p>
+                  <p className="mt-1 text-slate-300">{s.address || STUDIO_ADDRESS}</p>
                   <a
                     href={GOOGLE_SHARE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 block break-all hover:text-[#FBC44B]"
+                    className="mt-1.5 inline-block text-xs font-semibold text-[#FBC44B] hover:underline"
                   >
-                    {GOOGLE_SHARE_URL}
+                    Open in Google Maps
                   </a>
                 </div>
               </div>
@@ -120,6 +122,8 @@ function ContactPage() {
           </div>
         </div>
       </section>
+
+      <StudioLocationSection />
     </>
   );
 }

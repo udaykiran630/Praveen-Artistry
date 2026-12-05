@@ -12,6 +12,9 @@ import { Reveal, RevealText } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { TestimonialSlider } from "@/components/site/TestimonialSlider";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
+import { StudioServicesSection } from "@/components/site/StudioServicesSection";
+import { GoogleReviewsSection } from "@/components/site/GoogleReviewsSection";
+import { StudioLocationSection } from "@/components/site/StudioLocationSection";
 import { coursesQuery, galleryQuery, testimonialsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/")({
@@ -46,10 +49,7 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-0 items-center overflow-hidden border-b border-white/10 pb-8 pt-4 md:min-h-[88svh] md:py-28"
-      style={{
-        background: "linear-gradient(180deg, #071B38 0%, #071B38 50%, #040D1E 100%)",
-      }}
+      className="relative z-20 flex min-h-0 items-center overflow-hidden border-b border-white/10 bg-[#040D1E] pb-8 pt-4 md:min-h-[88svh] md:py-28"
     >
       {/* Desktop full-bleed hero image */}
       <motion.img
@@ -68,7 +68,7 @@ function Hero() {
         className="absolute inset-0 hidden bg-linear-to-t from-[#040D1E]/90 via-transparent via-22% to-transparent md:block"
       />
 
-      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-330 px-4 md:px-6">
+      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-330 px-4 sm:pl-12 md:px-6 md:pl-14 xl:pl-6">
         {/* Compact mobile hero portrait so image + copy + buttons fit cleanly in a single screen */}
         <div className="relative mb-4 overflow-hidden rounded-2xl border border-[#FBC44B]/30 shadow-[0_12px_32px_rgba(0,0,0,0.45)] md:hidden">
           <img
@@ -135,11 +135,11 @@ function Home() {
       <Hero />
 
       {/* Intro */}
-      <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-32">
+      <section className="relative overflow-hidden bg-transparent py-24 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto grid max-w-330 items-center gap-14 px-5 md:grid-cols-12 md:px-6">
           <Reveal className="md:col-span-5">
-            <div className="frame-gold relative z-0">
+            <div className="frame-gold relative z-20">
               <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="lazy" className="aspect-4/5 w-full object-cover" />
             </div>
           </Reveal>
@@ -164,7 +164,7 @@ function Home() {
       </section>
 
       {/* Courses */}
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38] py-24 md:py-32">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38]/65 py-24 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div
           aria-hidden
@@ -191,8 +191,10 @@ function Home() {
 
       <WhyChooseUs />
 
+      <StudioServicesSection />
+
       {gallery && gallery.length > 0 && (
-        <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-32">
+        <section className="relative overflow-hidden bg-transparent py-24 md:py-32">
           <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
           <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -208,11 +210,13 @@ function Home() {
         </section>
       )}
 
+      <GoogleReviewsSection items={testimonials ?? []} />
+
       {testimonials && testimonials.length > 0 && (
         <section
           className="relative overflow-hidden border-y border-[#FBC44B]/20 py-24"
           style={{
-            background: "radial-gradient(circle at 50% 15%, #0D234C 0%, #071B38 45%, #040D1E 100%)",
+            background: "radial-gradient(circle at 50% 15%, rgba(13, 35, 76, 0.72) 0%, rgba(7, 27, 56, 0.65) 45%, rgba(4, 13, 30, 0.45) 100%)",
           }}
         >
           <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
@@ -230,8 +234,10 @@ function Home() {
         </section>
       )}
 
+      <StudioLocationSection />
+
       {/* CTA */}
-      <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-28">
+      <section className="relative z-20 overflow-hidden bg-[#040D1E] py-24 md:py-28">
         <img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover object-[80%_25%] opacity-40" />
         <div
           aria-hidden

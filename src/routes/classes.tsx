@@ -63,7 +63,7 @@ function Classes() {
             id={course.slug}
             className={cn(
               "relative scroll-mt-36 overflow-hidden py-24 md:py-28",
-              flip ? "border-y border-white/10 bg-[#071B38]" : "bg-[#040D1E]",
+              flip ? "border-y border-white/10 bg-[#071B38]/65" : "bg-transparent",
             )}
           >
             <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
