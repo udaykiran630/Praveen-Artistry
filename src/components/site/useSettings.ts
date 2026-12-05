@@ -1,17 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { settingsQuery } from "@/lib/queries";
-import { DEFAULT_WHATSAPP } from "@/lib/brand";
+import { DEFAULT_WHATSAPP, GOOGLE_SHARE_URL, STUDIO_PHONE } from "@/lib/brand";
 
 export function useSettings() {
   const { data } = useQuery(settingsQuery);
   return {
-    phonePrimary: data?.phone_primary ?? "+91 98488 99933",
-    phoneSecondary: data?.phone_secondary ?? "+91 80192 08036",
+    phonePrimary: STUDIO_PHONE,
+    phoneSecondary: data?.phone_primary && data.phone_primary !== STUDIO_PHONE ? data.phone_primary : (data?.phone_secondary ?? null),
     whatsapp: data?.whatsapp ?? DEFAULT_WHATSAPP,
     email: data?.email ?? null,
     instagram: data?.instagram_url ?? "https://www.instagram.com/mana_praveen/",
     address: data?.address ?? null,
-    mapQuery: data?.map_query ?? null,
+    mapQuery: data?.map_query ?? GOOGLE_SHARE_URL,
+    googleUrl: GOOGLE_SHARE_URL,
     artistPhoto: data?.artist_photo_url ?? null,
   };
 }

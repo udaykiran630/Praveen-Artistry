@@ -227,13 +227,13 @@ export const DEFAULT_COURSES: Course[] = [
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   id: 1,
-  phone_primary: "+91 98488 99933",
-  phone_secondary: "+91 80192 08036",
+  phone_primary: "+91 80192 08036",
+  phone_secondary: "+91 98488 99933",
   whatsapp: "918019208036",
   email: null,
   instagram_url: "https://www.instagram.com/mana_praveen/",
-  address: null,
-  map_query: null,
+  address: "Opp. Temple Street Park, Venkateswara Nagar, Rajamahendravaram",
+  map_query: "https://share.google/OsI2twceYCNYPvWOy",
   artist_photo_url: null,
   updated_at: "2026-11-21T06:17:04.616701+00:00",
 };
