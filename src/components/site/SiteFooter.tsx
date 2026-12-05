@@ -57,7 +57,7 @@ function FooterColumnHeading({ title }: { title: string }) {
       <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
         {title}
       </h3>
-      <div className="mt-2.5 h-[2px] w-4 rounded-full bg-[#F5B841]" />
+      <div className="mt-2.5 h-0.5 w-4 rounded-full bg-[#F5B841]" />
     </div>
   );
 }
@@ -72,13 +72,13 @@ export function SiteFooter() {
         {/* Top gradient line: gold on left transitioning to emerald/teal on right */}
         <div
           aria-hidden
-          className="h-[1.5px] w-full bg-gradient-to-r from-[#F5B841] via-[#FACC15] via-45% to-[#10B981]"
+          className="h-[1.5px] w-full bg-linear-to-r from-[#F5B841] via-[#FACC15] via-45% to-[#10B981]"
         />
 
         {/* Ambient bottom glow fallback for SSR before canvas mounts */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#9E762A]/20 via-[#10B981]/5 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-[#9E762A]/20 via-[#10B981]/5 to-transparent"
         />
 
         {/* 60fps Animated Multi-Ribbon Waves, Constellation & Traveling Light Flares */}
@@ -90,7 +90,7 @@ export function SiteFooter() {
             {/* Column 1: Logo, Tagline, Phone, Mail/Google Link, Social Pills */}
             <div className="lg:col-span-4">
               <Logo imgClassName="h-11 md:h-12" />
-              <p className="mt-5 max-w-[275px] text-[13.5px] leading-[1.65] text-slate-300/80">
+              <p className="mt-5 max-w-68.75 text-[13.5px] leading-[1.65] text-slate-300/80">
                 Praveen Artistry Makeup School &amp; Studio — hands-on bridal, HD, party makeup, and professional hairstyling training.
               </p>
 
@@ -133,7 +133,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp Praveen Artistry"
-                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
+                  className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/10 bg-white/6 text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                 </a>
@@ -142,7 +142,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Praveen Artistry on Instagram"
-                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
+                  className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/10 bg-white/6 text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
                 >
                   <InstagramIcon className="h-4 w-4" />
                 </a>
@@ -151,7 +151,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Praveen Artistry Google Profile"
-                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
+                  className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/10 bg-white/6 text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
                 >
                   <GooglePinIcon className="h-4 w-4" />
                 </a>
@@ -286,7 +286,7 @@ export function SiteFooter() {
         type="button"
         onClick={() => setEnquiryOpen(true)}
         aria-label="Open Quick Enquiry"
-        className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 cursor-pointer items-center gap-2 rounded-r-md bg-gradient-to-b from-[#FDE047] via-[#F5B841] to-[#E59E1B] px-2 py-4 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0A0F1E] shadow-[0_0_24px_rgba(245,184,65,0.45)] transition-transform duration-300 hover:translate-x-0.5 sm:flex"
+        className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 cursor-pointer items-center gap-2 rounded-r-md bg-linear-to-b from-[#FDE047] via-[#F5B841] to-[#E59E1B] px-2 py-4 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0A0F1E] shadow-[0_0_24px_rgba(245,184,65,0.45)] transition-transform duration-300 hover:translate-x-0.5 sm:flex"
         style={{ writingMode: "vertical-rl" }}
       >
         <Mail className="h-3.5 w-3.5 rotate-90 stroke-[2.2]" />

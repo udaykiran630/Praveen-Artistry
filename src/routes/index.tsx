@@ -46,38 +46,52 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[88svh] items-center overflow-hidden border-b border-white/10 py-24 md:py-28"
+      className="relative flex min-h-0 items-center overflow-hidden border-b border-white/10 pb-8 pt-4 md:min-h-[88svh] md:py-28"
       style={{
         background: "linear-gradient(180deg, #071B38 0%, #071B38 50%, #040D1E 100%)",
       }}
     >
+      {/* Desktop full-bleed hero image */}
       <motion.img
         src={heroImg}
         alt="Bride with luxurious bridal makeup and gold jewellery"
         style={{ y, scale }}
-        className="absolute inset-0 h-full w-full object-cover object-[72%_20%] opacity-100"
+        className="absolute inset-0 hidden h-full w-full object-cover object-[72%_20%] opacity-100 md:block"
       />
       {/* Left-side editorial gradient behind headline while keeping the bride portrait 100% clear */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-[#040D1E]/90 via-[#040D1E]/45 via-38% to-transparent to-62%"
+        className="absolute inset-0 hidden bg-linear-to-r from-[#040D1E]/90 via-[#040D1E]/45 via-38% to-transparent to-62% md:block"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-[#040D1E]/90 via-transparent via-22% to-transparent"
+        className="absolute inset-0 hidden bg-linear-to-t from-[#040D1E]/90 via-transparent via-22% to-transparent md:block"
       />
 
-      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-[1320px] px-5 md:px-6">
+      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-330 px-4 md:px-6">
+        {/* Compact mobile hero portrait so image + copy + buttons fit cleanly in a single screen */}
+        <div className="relative mb-4 overflow-hidden rounded-2xl border border-[#FBC44B]/30 shadow-[0_12px_32px_rgba(0,0,0,0.45)] md:hidden">
+          <img
+            src={heroImg}
+            alt="Bride with luxurious bridal makeup and gold jewellery"
+            className="h-48 w-full object-cover object-[68%_18%] sm:h-60"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-linear-to-t from-[#040D1E]/75 via-transparent to-transparent"
+          />
+        </div>
+
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9 }}
-          className="nvj-pill-eyebrow"
+          className="nvj-pill-eyebrow px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px]"
         >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B] shadow-[0_0_8px_#FBC44B]" />
           Praveen Artistry · Makeup School &amp; Studio
         </motion.span>
-        <h1 className="mt-7 max-w-4xl font-display text-4xl font-extrabold uppercase leading-[1.14] tracking-[0.03em] text-white sm:text-6xl lg:text-[4.25rem]">
+        <h1 className="mt-3.5 max-w-4xl font-display text-[1.85rem] font-extrabold uppercase leading-[1.1] tracking-[0.03em] text-white sm:text-5xl md:mt-7 lg:text-[4.25rem]">
           <RevealText text="MASTER THE" delay={0.15} />
           <br />
           <RevealText text="ART OF" delay={0.3} />{" "}
@@ -89,7 +103,7 @@ function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.8 }}
-          className="mt-6 max-w-xl text-base leading-[1.8] text-slate-300 md:text-lg"
+          className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 md:mt-6 md:text-lg md:leading-[1.8]"
         >
           Discover Your Passion. Learn Professional Makeup. Create Your Future.
         </motion.p>
@@ -97,12 +111,12 @@ function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.0 }}
-          className="mt-9 flex flex-col gap-4 sm:flex-row"
+          className="mt-5 grid grid-cols-1 gap-2.5 sm:flex sm:flex-row sm:gap-4 md:mt-9"
         >
-          <Button asChild variant="gold" size="xl">
+          <Button asChild variant="gold" size="xl" className="h-11 px-5 text-xs md:h-14 md:px-9 md:text-[13px]">
             <Link to="/classes">Explore Beauty Classes</Link>
           </Button>
-          <Button asChild variant="goldOutline" size="xl">
+          <Button asChild variant="goldOutline" size="xl" className="h-11 px-5 text-xs md:h-14 md:px-9 md:text-[13px]">
             <Link to="/register">Join Our Academy</Link>
           </Button>
         </motion.div>
@@ -123,10 +137,10 @@ function Home() {
       {/* Intro */}
       <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-14 px-5 md:grid-cols-12 md:px-6">
+        <div className="relative z-10 mx-auto grid max-w-330 items-center gap-14 px-5 md:grid-cols-12 md:px-6">
           <Reveal className="md:col-span-5">
             <div className="frame-gold relative z-0">
-              <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+              <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="lazy" className="aspect-4/5 w-full object-cover" />
             </div>
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
@@ -139,7 +153,7 @@ function Home() {
             <Reveal delay={0.2} className="mt-8">
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-3 rounded-[4px] border border-[#FBC44B]/40 bg-[#FBC44B]/10 px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#FBC44B] transition-all hover:bg-[#FBC44B] hover:text-[#040D1E]"
+                className="group inline-flex items-center gap-3 rounded-md border border-[#FBC44B]/40 bg-[#FBC44B]/10 px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#FBC44B] transition-all hover:bg-[#FBC44B] hover:text-[#040D1E]"
               >
                 Meet Praveen Artistry
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -154,9 +168,9 @@ function Home() {
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div
           aria-hidden
-          className="pointer-events-none absolute -left-20 top-0 h-[440px] w-[440px] rounded-full bg-[#1D1A8B]/25 blur-[110px]"
+          className="pointer-events-none absolute -left-20 top-0 h-110 w-110 rounded-full bg-[#1D1A8B]/25 blur-[110px]"
         />
-        <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-6">
+        <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow="Beauty Classes" title="Courses crafted for" accent="every ambition." />
             <Reveal>
@@ -180,7 +194,7 @@ function Home() {
       {gallery && gallery.length > 0 && (
         <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-32">
           <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-          <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-6">
+          <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
               <SectionHeading eyebrow="Portfolio" title="Recent" accent="work." />
               <Button asChild variant="goldOutline" size="lg">
@@ -202,7 +216,7 @@ function Home() {
           }}
         >
           <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-          <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-6">
+          <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
             <div className="text-center">
               <span className="nvj-pill-eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FBC44B]" />
@@ -221,7 +235,7 @@ function Home() {
         <img src={heroImg} alt="" className="absolute inset-0 h-full w-full object-cover object-[80%_25%] opacity-40" />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-[#040D1E]/85 via-[#071B38]/80 to-[#040D1E]"
+          className="absolute inset-0 bg-linear-to-b from-[#040D1E]/85 via-[#071B38]/80 to-[#040D1E]"
         />
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <Reveal className="nvj-bento-card relative z-10 mx-auto max-w-4xl px-6 py-14 text-center md:px-14 md:py-16">

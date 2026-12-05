@@ -208,10 +208,12 @@ export function FooterWaveCanvas() {
       const maxDist = 115;
       for (let i = 0; i < stars.length; i++) {
         const a = stars[i];
+        if (!a) continue;
         const ax = a.x * width;
         const ay = a.y * height;
         for (let j = i + 1; j < stars.length; j++) {
           const b = stars[j];
+          if (!b) continue;
           const bx = b.x * width;
           const by = b.y * height;
           const dist = Math.hypot(ax - bx, ay - by);
@@ -320,9 +322,9 @@ export function FooterWaveCanvas() {
 
       // 7. Traveling luminous light flares riding smoothly along the gold & teal waves
       const goldFlareNorms = [0.12, 0.3, 0.43, 0.6, 0.89];
-      for (let i = 0; i < goldFlareNorms.length; i++) {
+      for (const [i, baseNorm] of goldFlareNorms.entries()) {
         const speed = 0.016 + (i % 2) * 0.006;
-        const nx = (goldFlareNorms[i] + elapsed * speed) % 1;
+        const nx = (baseNorm + elapsed * speed) % 1;
         const fx = nx * width;
         const fy = goldMainY(fx, elapsed, goldMainBase);
         const pulse = 1 + 0.18 * Math.sin(elapsed * 2.2 + i * 1.4);
@@ -330,8 +332,8 @@ export function FooterWaveCanvas() {
       }
 
       const softFlareNorms = [0.27, 0.91];
-      for (let i = 0; i < softFlareNorms.length; i++) {
-        const nx = (softFlareNorms[i] - elapsed * 0.014 + 10) % 1;
+      for (const baseNorm of softFlareNorms) {
+        const nx = (baseNorm - elapsed * 0.014 + 10) % 1;
         const fx = nx * width;
         const fy = goldSoftY(fx, elapsed, goldSoftBase);
         drawFlare(fx, fy, 11, "rgba(254, 243, 199, 0.85)", "rgba(245, 184, 65, 0.22)");

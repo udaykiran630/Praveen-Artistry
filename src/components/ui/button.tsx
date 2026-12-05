@@ -16,10 +16,10 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "rounded-[4px] bg-gradient-to-br from-[#FFD56B] to-[#FBC44B] text-[#040D1E] font-display uppercase tracking-[0.06em] text-[13px] font-bold hover:from-[#FFE599] hover:to-[#E5A932] hover:-translate-y-0.5 shadow-[0_4px_18px_rgba(251,196,75,0.4)] hover:shadow-[0_6px_24px_rgba(251,196,75,0.5)] transition-all duration-300",
+        gold: "rounded-md bg-linear-to-br from-[#FFD56B] to-[#FBC44B] text-[#040D1E] font-display uppercase tracking-[0.06em] text-[13px] font-bold hover:from-[#FFE599] hover:to-[#E5A932] hover:-translate-y-0.5 shadow-[0_4px_18px_rgba(251,196,75,0.4)] hover:shadow-[0_6px_24px_rgba(251,196,75,0.5)] transition-all duration-300",
         goldOutline:
-          "rounded-[4px] border border-white/20 bg-white/[0.04] backdrop-blur-md text-white font-display uppercase tracking-[0.06em] text-[13px] font-semibold hover:border-[#FBC44B] hover:bg-[#FBC44B]/12 hover:text-[#FBC44B] hover:-translate-y-0.5 transition-all duration-300",
-        whatsapp: "rounded-[4px] bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white font-display uppercase tracking-[0.06em] text-[13px] font-bold shadow-[0_4px_18px_rgba(37,211,102,0.35)] hover:-translate-y-0.5 transition-all duration-300",
+          "rounded-md border border-white/20 bg-white/4 backdrop-blur-md text-white font-display uppercase tracking-[0.06em] text-[13px] font-semibold hover:border-[#FBC44B] hover:bg-[#FBC44B]/12 hover:text-[#FBC44B] hover:-translate-y-0.5 transition-all duration-300",
+        whatsapp: "rounded-md bg-linear-to-br from-[#25D366] to-[#128C7E] text-white font-display uppercase tracking-[0.06em] text-[13px] font-bold shadow-[0_4px_18px_rgba(37,211,102,0.35)] hover:-translate-y-0.5 transition-all duration-300",
       },
       size: {
         default: "h-9 px-4 py-2",

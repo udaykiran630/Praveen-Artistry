@@ -56,13 +56,13 @@ function About() {
 
       <section className="relative overflow-hidden bg-[#040D1E] py-24 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto grid max-w-[1320px] items-start gap-14 px-5 md:grid-cols-12 md:px-6">
+        <div className="relative z-10 mx-auto grid max-w-330 items-start gap-14 px-5 md:grid-cols-12 md:px-6">
           <Reveal className="md:col-span-5">
             <div className="frame-gold relative z-0">
               <img
                 src={s.artistPhoto ?? hdImg}
                 alt={s.artistPhoto ? "Praveen Kumar, founder of Praveen Artistry" : "Flawless HD makeup finish"}
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-4/5 w-full object-cover"
               />
             </div>
           </Reveal>
@@ -95,12 +95,12 @@ function About() {
 
       <section className="relative overflow-hidden border-t border-white/10 bg-[#071B38] py-24 md:py-32">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-6">
+        <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
           <div className="grid gap-14 md:grid-cols-12">
             <div className="md:col-span-5">
               <SectionHeading eyebrow="Philosophy" title="How we" accent="teach & create." />
               <Reveal delay={0.1} className="frame-gold mt-10">
-                <img src={trainingImg} alt="Trainee applying eyeshadow on a model during a class" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <img src={trainingImg} alt="Trainee applying eyeshadow on a model during a class" loading="lazy" className="aspect-4/3 w-full object-cover" />
               </Reveal>
             </div>
             <div className="space-y-5 md:col-span-6 md:col-start-7">

@@ -70,7 +70,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             role="dialog"
             aria-modal="true"
             aria-label="Photo preview"
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-background/95 p-4 backdrop-blur"
+            className="fixed inset-0 z-60 flex items-center justify-center bg-background/95 p-4 backdrop-blur"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

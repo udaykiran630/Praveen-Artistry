@@ -86,6 +86,7 @@ export function GlobalParticleCanvas() {
 
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
+        if (!s) continue;
         if (!reducedMotion) {
           s.x += s.vx;
           s.y += s.vy;
@@ -127,6 +128,7 @@ export function GlobalParticleCanvas() {
         if (i < 42) {
           for (let j = i + 1; j < Math.min(stars.length, 42); j++) {
             const q = stars[j];
+            if (!q) continue;
             const dist = Math.hypot(s.x - q.x, s.y - q.y);
             if (dist < 120) {
               ctx.strokeStyle =

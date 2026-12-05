@@ -20,7 +20,7 @@ export function CourseFacts({ course, batches }: { course: Course; batches: Batc
       {facts.map((f) => (
         <div
           key={f.label}
-          className="rounded-[12px] border border-white/[0.09] bg-[#0B2246]/65 p-5 backdrop-blur-md transition-colors hover:border-[#FBC44B]/40"
+          className="rounded-2xl border border-white/9 bg-[#0B2246]/65 p-5 backdrop-blur-md transition-colors hover:border-[#FBC44B]/40"
         >
           <dt className="eyebrow">{f.label}</dt>
           <dd className="mt-2 font-display text-base font-semibold text-white">{f.value}</dd>

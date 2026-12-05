@@ -50,10 +50,10 @@ export function SiteHeader() {
         "sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur-md",
         scrolled
           ? "border-white/10 bg-[#071B38]/95 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
-          : "border-white/[0.08] bg-[#071B38]/88 py-4",
+          : "border-white/8 bg-[#071B38]/88 py-4",
       )}
     >
-      <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-6">
+      <div className="mx-auto flex max-w-330 items-center justify-between px-5 md:px-6">
         <Logo />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {NAV.map((n) => (
@@ -73,7 +73,7 @@ export function SiteHeader() {
           </Button>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-white lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/4 text-white lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -103,7 +103,7 @@ export function SiteHeader() {
                   <Link
                     to={n.to}
                     activeOptions={{ exact: n.to === "/" }}
-                    className="block border-b border-white/[0.08] py-3.5 font-display text-lg font-semibold uppercase tracking-wider text-slate-200 data-[status=active]:text-[#FBC44B]"
+                    className="block border-b border-white/8 py-3.5 font-display text-lg font-semibold uppercase tracking-wider text-slate-200 data-[status=active]:text-[#FBC44B]"
                   >
                     {n.label}
                   </Link>

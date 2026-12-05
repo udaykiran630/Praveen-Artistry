@@ -19,7 +19,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
       <span className="block font-display text-6xl leading-none text-[#FBC44B]/70" aria-hidden>
         &ldquo;
       </span>
-      <div className="relative min-h-[200px]" aria-live="polite">
+      <div className="relative min-h-50" aria-live="polite">
         <AnimatePresence mode="wait">
           <motion.figure
             key={item.id}
@@ -51,7 +51,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
             type="button"
             aria-label="Previous testimonial"
             onClick={() => setI((v) => (v - 1 + count) % count)}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#FBC44B]/40 bg-white/[0.04] text-[#FBC44B] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E]"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#FBC44B]/40 bg-white/4 text-[#FBC44B] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -70,7 +70,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
             type="button"
             aria-label="Next testimonial"
             onClick={() => setI((v) => (v + 1) % count)}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#FBC44B]/40 bg-white/[0.04] text-[#FBC44B] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E]"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#FBC44B]/40 bg-white/4 text-[#FBC44B] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>

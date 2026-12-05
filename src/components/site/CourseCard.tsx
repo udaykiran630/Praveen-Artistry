@@ -10,14 +10,14 @@ export function CourseCard({ course, index }: { course: Course; index: number })
       params={{ slug: course.slug }}
       className="nvj-bento-card group flex flex-col"
     >
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <div className="relative aspect-4/5 overflow-hidden">
         <img
           src={courseImage(course)}
           alt={course.title}
           loading="lazy"
           className="h-full w-full object-cover object-[center_25%] transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#040D1E] via-[#040D1E]/35 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#040D1E] via-[#040D1E]/35 to-transparent" />
         <span className="absolute left-5 top-5 inline-flex items-center rounded-full border border-[#FBC44B]/40 bg-[#040D1E]/80 px-3 py-1 font-display text-[11px] font-bold tracking-[0.14em] text-[#FBC44B] backdrop-blur-md">
           {String(index + 1).padStart(2, "0")}
         </span>

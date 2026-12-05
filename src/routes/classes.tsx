@@ -40,13 +40,13 @@ function Classes() {
         image={heroImg}
       />
 
-      <nav aria-label="Courses" className="sticky top-[74px] z-30 border-y border-white/10 bg-[#071B38]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1320px] gap-4 overflow-x-auto px-5 py-3.5 md:px-6">
+      <nav aria-label="Courses" className="sticky top-18.5 z-30 border-y border-white/10 bg-[#071B38]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-330 gap-4 overflow-x-auto px-5 py-3.5 md:px-6">
           {data.courses.map((c) => (
             <a
               key={c.id}
               href={`#${c.slug}`}
-              className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 transition-colors hover:border-[#FBC44B]/50 hover:text-[#FBC44B]"
+              className="whitespace-nowrap rounded-full border border-white/10 bg-white/4 px-4 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 transition-colors hover:border-[#FBC44B]/50 hover:text-[#FBC44B]"
             >
               {c.title.replace(" Course", "")}
             </a>
@@ -67,10 +67,10 @@ function Classes() {
             )}
           >
             <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-            <div className="relative z-10 mx-auto grid max-w-[1320px] gap-14 px-5 md:grid-cols-12 md:px-6">
+            <div className="relative z-10 mx-auto grid max-w-330 gap-14 px-5 md:grid-cols-12 md:px-6">
               <Reveal className={cn("md:col-span-5", flip && "md:order-2 md:col-start-8")}>
                 <div className="frame-gold sticky top-36">
-                  <img src={courseImage(course)} alt={course.title} loading="lazy" className="aspect-[4/5] w-full object-cover object-[center_25%]" />
+                  <img src={courseImage(course)} alt={course.title} loading="lazy" className="aspect-4/5 w-full object-cover object-[center_25%]" />
                   <span className="absolute left-5 top-5 inline-flex items-center rounded-full border border-[#FBC44B]/45 bg-[#040D1E]/85 px-3.5 py-1 font-display text-sm font-bold tracking-[0.12em] text-[#FBC44B] backdrop-blur-md">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -114,7 +114,7 @@ function Classes() {
                     <h3 className="eyebrow">Syllabus</h3>
                     <ol className="mt-5 grid gap-x-8 sm:grid-cols-2">
                       {course.syllabus.map((m, k) => (
-                        <li key={m} className="flex gap-3.5 border-b border-white/[0.08] py-3 text-sm text-slate-300">
+                        <li key={m} className="flex gap-3.5 border-b border-white/8 py-3 text-sm text-slate-300">
                           <span className="font-display text-xs font-bold text-[#FBC44B]">{String(k + 1).padStart(2, "0")}</span>
                           {m}
                         </li>

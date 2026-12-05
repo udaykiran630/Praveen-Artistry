@@ -19,7 +19,7 @@ export function PageHero({
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[54vh] items-center overflow-hidden border-b border-white/[0.08] py-24 md:min-h-[60vh] md:py-28"
+      className="relative flex min-h-[54vh] items-center overflow-hidden border-b border-white/8 py-24 md:min-h-[60vh] md:py-28"
       style={{
         background:
           "radial-gradient(100% 80% at 50% 0%, rgba(16, 44, 87, 0.85) 0%, rgba(7, 27, 56, 0.96) 55%, #040D1E 100%)",
@@ -33,14 +33,14 @@ export function PageHero({
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-[#040D1E]/65 via-[#071B38]/60 to-[#040D1E]/95"
+        className="absolute inset-0 bg-linear-to-b from-[#040D1E]/65 via-[#071B38]/60 to-[#040D1E]/95"
       />
       <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0 opacity-60" />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[-100px] h-[340px] w-[600px] -translate-x-1/2 rounded-full bg-[#FBC44B]/12 blur-[100px]"
+        className="pointer-events-none absolute left-1/2 -top-25 h-85 w-150 -translate-x-1/2 rounded-full bg-[#FBC44B]/12 blur-[100px]"
       />
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 text-center md:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-330 px-5 text-center md:px-6">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}

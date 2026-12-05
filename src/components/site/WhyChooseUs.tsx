@@ -22,9 +22,9 @@ export function WhyChooseUs() {
       <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#FBC44B]/10 blur-[110px]"
+        className="pointer-events-none absolute -right-24 -top-24 h-115 w-115 rounded-full bg-[#FBC44B]/10 blur-[110px]"
       />
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-6">
+      <div className="relative z-10 mx-auto max-w-330 px-5 md:px-6">
         <SectionHeading align="center" eyebrow="Why Choose Us" title="An education in" accent="excellence." />
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ITEMS.map(({ Icon, title, text }, i) => (
