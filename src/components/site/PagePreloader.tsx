@@ -1,18 +1,49 @@
 import { useEffect, useState } from "react";
 import logoImg from "@/assets/logo.png";
 
+let preloaderSettled = false;
+
+/** Returns true once the initial brand preloader begins its reveal transition (or immediately on subsequent client routes). */
+export function usePreloaderReady() {
+  const [ready, setReady] = useState(preloaderSettled);
+
+  useEffect(() => {
+    if (preloaderSettled) {
+      setReady(true);
+      return;
+    }
+    if (!document.querySelector("[data-nvj-preloader]")) {
+      preloaderSettled = true;
+      setReady(true);
+      return;
+    }
+    const onReady = () => setReady(true);
+    window.addEventListener("nvj:preloader-ready", onReady, { once: true });
+    const safetyTimer = window.setTimeout(() => {
+      preloaderSettled = true;
+      setReady(true);
+    }, 750);
+    return () => {
+      window.removeEventListener("nvj:preloader-ready", onReady);
+      window.clearTimeout(safetyTimer);
+    };
+  }, []);
+
+  return ready;
+}
+
 /**
  * Full-screen luxury brand preloader that showcases the Praveen Artistry logo
- * on initial document load without delaying hero text or image readiness.
+ * on initial document load and coordinates the hero entrance right as it fades out.
  */
 export function PagePreloader() {
   const [phase, setPhase] = useState<"visible" | "fading" | "done">("visible");
 
   useEffect(() => {
     let exited = false;
-    const minWaitMs = 520;
-    const maxWaitMs = 800;
-    const fadeMs = 280;
+    const minWaitMs = 450;
+    const maxWaitMs = 700;
+    const fadeMs = 260;
     const startedAt = performance.now();
 
     let minTimer: number | undefined;
@@ -26,6 +57,8 @@ export function PagePreloader() {
 
       minTimer = window.setTimeout(() => {
         setPhase("fading");
+        preloaderSettled = true;
+        window.dispatchEvent(new Event("nvj:preloader-ready"));
         fadeTimer = window.setTimeout(() => setPhase("done"), fadeMs);
       }, remaining);
     };
@@ -50,6 +83,7 @@ export function PagePreloader() {
 
   return (
     <div
+      data-nvj-preloader
       aria-hidden="true"
       className={`fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#040D1E] transition-all duration-300 ease-out ${
         phase === "fading" ? "pointer-events-none scale-[1.02] opacity-0" : "opacity-100"

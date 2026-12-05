@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { usePreloaderReady } from "./PagePreloader";
 import { RevealText } from "./Reveal";
 
 export function PageHero({
@@ -14,6 +15,7 @@ export function PageHero({
   image: string;
 }) {
   const ref = useRef<HTMLElement>(null);
+  const ready = usePreloaderReady();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   return (
@@ -41,22 +43,22 @@ export function PageHero({
       />
       <div className="relative z-10 mx-auto w-full max-w-330 px-5 text-center md:px-6">
         <motion.span
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="nvj-pill-eyebrow"
         >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B] shadow-[0_0_8px_#FBC44B]" />
           {eyebrow}
         </motion.span>
         <h1 className="mx-auto mt-6 max-w-4xl font-display text-4xl font-bold uppercase leading-[1.2] tracking-[0.03em] text-white md:text-6xl">
-          <RevealText text={title} delay={0.02} />
+          <RevealText text={title} ready={ready} delay={0.08} />
         </h1>
         {subtitle && (
           <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, delay: 0.06 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-slate-300"
           >
             {subtitle}

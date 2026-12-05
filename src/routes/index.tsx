@@ -8,6 +8,7 @@ import bridalImg from "@/assets/course-bridal.jpg";
 import { Button } from "@/components/ui/button";
 import { CourseCard } from "@/components/site/CourseCard";
 import { GalleryGrid } from "@/components/site/GalleryGrid";
+import { usePreloaderReady } from "@/components/site/PagePreloader";
 import { Reveal, RevealText } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { TestimonialSlider } from "@/components/site/TestimonialSlider";
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/")({
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const ready = usePreloaderReady();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
@@ -88,29 +90,44 @@ function Hero() {
           />
         </div>
 
-        <span className="nvj-pill-eyebrow px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px]">
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.55, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+          className="nvj-pill-eyebrow px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px]"
+        >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B] shadow-[0_0_8px_#FBC44B]" />
           Praveen Artistry · Makeup School &amp; Studio
-        </span>
+        </motion.span>
         <h1 className="mt-3.5 max-w-4xl font-display text-[1.85rem] font-extrabold uppercase leading-[1.1] tracking-[0.03em] text-white sm:text-5xl md:mt-7 lg:text-[4.25rem]">
-          <RevealText text="MASTER THE" delay={0} />
+          <RevealText text="MASTER THE" ready={ready} delay={0.1} />
           <br />
-          <RevealText text="ART OF" delay={0.02} />{" "}
+          <RevealText text="ART OF" ready={ready} delay={0.2} />{" "}
           <span className="text-gold-gradient">
-            <RevealText text="Beauty" delay={0.04} />
+            <RevealText text="Beauty" ready={ready} delay={0.3} />
           </span>
         </h1>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 md:mt-6 md:text-lg md:leading-[1.8]">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 md:mt-6 md:text-lg md:leading-[1.8]"
+        >
           Discover Your Passion. Learn Professional Makeup. Create Your Future.
-        </p>
-        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:flex sm:flex-row sm:gap-4 md:mt-9">
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.65, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-5 grid grid-cols-1 gap-2.5 sm:flex sm:flex-row sm:gap-4 md:mt-9"
+        >
           <Button asChild variant="gold" size="xl" className="h-11 px-5 text-xs md:h-14 md:px-9 md:text-[13px]">
             <Link to="/classes">Explore Beauty Classes</Link>
           </Button>
           <Button asChild variant="goldOutline" size="xl" className="h-11 px-5 text-xs md:h-14 md:px-9 md:text-[13px]">
             <Link to="/register">Join Our Academy</Link>
           </Button>
-        </div>
+        </motion.div>
       </motion.div>
     </section>
   );
