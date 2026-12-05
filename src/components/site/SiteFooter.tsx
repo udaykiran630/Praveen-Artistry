@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { useState } from "react";
 import {
   Dialog,
@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/dialog";
 import { GOOGLE_SHARE_URL, STUDIO_PHONE, telLink, whatsappLink } from "@/lib/brand";
 import { EnquiryForm } from "./EnquiryForm";
+import { FooterWaveCanvas } from "./FooterWaveCanvas";
 import { InstagramIcon, WhatsAppIcon } from "./InstagramIcon";
-import { Logo } from "./SiteHeader";
 import { useSettings } from "./useSettings";
 
 const COURSE_LINKS = [
@@ -25,21 +25,80 @@ const COURSE_LINKS = [
 
 const ENQUIRY_TOPICS = COURSE_LINKS.map((c) => c.label);
 
-function FooterHeading({ title }: { title: string }) {
+function FooterMonogram() {
   return (
-    <div>
-      <p className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-foreground">{title}</p>
-      <div className="mt-2.5 h-[2px] w-4 bg-gold" />
-    </div>
+    <Link to="/" aria-label="Praveen Artistry home" className="inline-flex items-center gap-3 group">
+      <svg
+        viewBox="0 0 110 52"
+        className="h-11 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="paGoldSlash" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FDE68A" />
+            <stop offset="50%" stopColor="#F5B841" />
+            <stop offset="100%" stopColor="#C88A1E" />
+          </linearGradient>
+        </defs>
+        {/* Bold white P */}
+        <path
+          d="M10 44V12H27C34.5 12 39 16 39 22.5C39 29 34.5 33 27 33H17.5V44H10ZM17.5 26.8H26.2C29.8 26.8 31.8 25.1 31.8 22.5C31.8 19.9 29.8 18.2 26.2 18.2H17.5V26.8Z"
+          fill="#FFFFFF"
+        />
+        {/* Interlocking gold ribbon slash */}
+        <path
+          d="M36 44L52 12H60.5L44.5 44H36Z"
+          fill="url(#paGoldSlash)"
+        />
+        {/* Bold white A / Studio crest */}
+        <path
+          d="M52 44L66 12H74.5L88.5 44H80.2L77.3 36.8H63.2L60.3 44H52ZM65.6 30.6H74.9L70.25 19.2L65.6 30.6Z"
+          fill="#FFFFFF"
+        />
+        {/* Top-right 4-point star sparkle */}
+        <path
+          d="M93 5L94.7 10.3L100 12L94.7 13.7L93 19L91.3 13.7L86 12L91.3 10.3L93 5Z"
+          fill="#FDE047"
+        />
+      </svg>
+    </Link>
+  );
+}
+
+function SolidPhoneIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
+    </svg>
+  );
+}
+
+function SolidMailIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Zm0 3.2V18h16V7.2l-8 5.2-8-5.2Zm8 3.4 7.7-5H4.3l7.7 5Z" />
+    </svg>
   );
 }
 
 function GooglePinIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className={className} aria-hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden>
       <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
       <circle cx="12" cy="11" r="2.2" />
     </svg>
+  );
+}
+
+function FooterColumnHeading({ title }: { title: string }) {
+  return (
+    <div>
+      <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
+        {title}
+      </h3>
+      <div className="mt-2.5 h-[2px] w-4 rounded-full bg-[#F5B841]" />
+    </div>
   );
 }
 
@@ -49,170 +108,74 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="relative overflow-hidden bg-[#040B1A] text-foreground">
-        {/* Top gradient hairline */}
+      <footer className="relative overflow-hidden bg-[#030816] text-white">
+        {/* Top gradient line: gold on left transitioning to emerald/teal on right */}
         <div
           aria-hidden
-          className="h-[2px] w-full bg-gradient-to-r from-gold via-emerald-400/80 to-gold/40"
+          className="h-[1.5px] w-full bg-gradient-to-r from-[#F5B841] via-[#FACC15] via-45% to-[#10B981]"
         />
 
-        {/* Subtle architectural grid & constellation background */}
+        {/* Ambient bottom glow fallback for SSR before canvas mounts */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#9E762A]/20 via-[#10B981]/5 to-transparent"
         />
-        <svg
-          aria-hidden
-          viewBox="0 0 1440 360"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
-        >
-          <g stroke="rgba(214,183,121,0.16)" strokeWidth="0.7" fill="none">
-            <path d="M120 70 L210 115 L310 60 L430 130" />
-            <path d="M920 55 L1010 95 L1140 50 L1260 110" />
-            <path d="M640 80 L735 45 L810 115" />
-          </g>
-          <g fill="rgba(243,229,190,0.45)">
-            <circle cx="120" cy="70" r="1.4" />
-            <circle cx="210" cy="115" r="1.1" />
-            <circle cx="310" cy="60" r="1.5" />
-            <circle cx="430" cy="130" r="1" />
-            <circle cx="640" cy="80" r="1.2" />
-            <circle cx="735" cy="45" r="1.5" />
-            <circle cx="810" cy="115" r="1" />
-            <circle cx="920" cy="55" r="1.4" />
-            <circle cx="1010" cy="95" r="1.1" />
-            <circle cx="1140" cy="50" r="1.5" />
-            <circle cx="1260" cy="110" r="1.2" />
-          </g>
-        </svg>
 
-        {/* Bottom glowing ambient wave layers */}
-        <svg
-          aria-hidden
-          viewBox="0 0 1440 220"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full"
-        >
-          <defs>
-            <linearGradient id="footerWaveGoldFill" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#D6B779" stopOpacity="0.26" />
-              <stop offset="100%" stopColor="#040B1A" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="footerWaveTealFill" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#10B981" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#040B1A" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="footerWaveGoldStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#D6B779" stopOpacity="0.2" />
-              <stop offset="28%" stopColor="#F3E5BE" stopOpacity="0.9" />
-              <stop offset="65%" stopColor="#D6B779" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#F3E5BE" stopOpacity="0.4" />
-            </linearGradient>
-            <linearGradient id="footerWaveTealStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#10B981" stopOpacity="0.1" />
-              <stop offset="45%" stopColor="#34D399" stopOpacity="0.7" />
-              <stop offset="85%" stopColor="#14B8A6" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#10B981" stopOpacity="0.2" />
-            </linearGradient>
-            <filter id="footerNodeGlow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
+        {/* 60fps Animated Multi-Ribbon Waves, Constellation & Traveling Light Flares */}
+        <FooterWaveCanvas />
 
-          {/* Soft teal ambient wave */}
-          <path
-            d="M0,150 C260,115 480,175 760,138 C1020,104 1230,118 1440,86 L1440,220 L0,220 Z"
-            fill="url(#footerWaveTealFill)"
-          />
-          <path
-            d="M0,150 C260,115 480,175 760,138 C1020,104 1230,118 1440,86"
-            fill="none"
-            stroke="url(#footerWaveTealStroke)"
-            strokeWidth="1.5"
-          />
-
-          {/* Soft gold luminous wave */}
-          <path
-            d="M0,172 C220,140 340,95 540,138 C760,185 1040,165 1440,112 L1440,220 L0,220 Z"
-            fill="url(#footerWaveGoldFill)"
-          />
-          <path
-            d="M0,172 C220,140 340,95 540,138 C760,185 1040,165 1440,112"
-            fill="none"
-            stroke="url(#footerWaveGoldStroke)"
-            strokeWidth="1.75"
-          />
-
-          {/* Glowing light nodes along the wave curves */}
-          <g filter="url(#footerNodeGlow)">
-            <circle cx="465" cy="126" r="3" fill="#FFF3D1" />
-            <circle cx="655" cy="156" r="2.5" fill="#FDE68A" />
-            <circle cx="870" cy="166" r="3" fill="#FFF3D1" />
-            <circle cx="1095" cy="120" r="2.8" fill="#6EE7B7" />
-            <circle cx="1310" cy="128" r="3" fill="#FFF3D1" />
-          </g>
-        </svg>
-
-        {/* Main footer content */}
-        <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-8 md:pb-24 md:pt-20">
+        {/* Main Footer Content */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pb-8 pt-14 md:px-10 md:pt-16">
           <div className="grid gap-12 lg:grid-cols-12">
-            {/* Left column: Brand + phone + Google address/mail + social icons */}
+            {/* Column 1: Logo, Tagline, Phone, Mail/Google Link, Social Pills */}
             <div className="lg:col-span-4">
-              <Logo />
-              <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-300/80">
+              <FooterMonogram />
+              <p className="mt-5 max-w-[275px] text-[13.5px] leading-[1.65] text-slate-300/80">
                 Praveen Artistry Makeup School &amp; Studio — hands-on bridal, HD, party makeup, and professional hairstyling training.
               </p>
 
-              <ul className="mt-6 space-y-3 text-sm text-slate-200/90">
+              <ul className="mt-6 space-y-3 text-[13.5px] text-slate-200/95">
                 <li className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 shrink-0 text-gold" />
+                  <SolidPhoneIcon className="h-4 w-4 shrink-0 text-[#F5B841]" />
                   <a
                     href={telLink(STUDIO_PHONE)}
-                    className="transition-colors hover:text-gold"
+                    className="transition-colors hover:text-[#F5B841]"
                   >
                     {STUDIO_PHONE}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 shrink-0 text-gold" />
+                  <SolidMailIcon className="h-4 w-4 shrink-0 text-[#F5B841]" />
                   <a
                     href={GOOGLE_SHARE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 break-all transition-colors hover:text-gold"
+                    className="break-all transition-colors hover:text-[#F5B841]"
                   >
-                    <span>share.google/OsI2twceYCNYPvWOy</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-75" />
+                    {GOOGLE_SHARE_URL}
                   </a>
                 </li>
                 {s.email && (
                   <li className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-gold" />
-                    <a href={`mailto:${s.email}`} className="transition-colors hover:text-gold">
+                    <SolidMailIcon className="h-4 w-4 shrink-0 text-[#F5B841]" />
+                    <a
+                      href={`mailto:${s.email}`}
+                      className="transition-colors hover:text-[#F5B841]"
+                    >
                       {s.email}
                     </a>
                   </li>
                 )}
               </ul>
 
-              {/* Circular social icon buttons */}
-              <div className="mt-7 flex items-center gap-3">
+              {/* 3 Circular Glass Social Buttons */}
+              <div className="mt-6 flex items-center gap-3">
                 <a
                   href={whatsappLink(s.whatsapp, "Hello Praveen Artistry!")}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp Praveen Artistry"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 transition-colors hover:border-gold/60 hover:bg-gold/10 hover:text-gold"
+                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                 </a>
@@ -221,7 +184,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Praveen Artistry on Instagram"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 transition-colors hover:border-gold/60 hover:bg-gold/10 hover:text-gold"
+                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
                 >
                   <InstagramIcon className="h-4 w-4" />
                 </a>
@@ -229,26 +192,26 @@ export function SiteFooter() {
                   href={GOOGLE_SHARE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Praveen Artistry Google Profile & Location"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 transition-colors hover:border-gold/60 hover:bg-gold/10 hover:text-gold"
+                  aria-label="Praveen Artistry Google Profile"
+                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-slate-200 transition-colors hover:border-[#F5B841]/60 hover:bg-[#F5B841]/15 hover:text-[#F5B841]"
                 >
                   <GooglePinIcon className="h-4 w-4" />
                 </a>
               </div>
             </div>
 
-            {/* Right 3 navigation columns */}
-            <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-8">
-              {/* Column 1: Courses */}
+            {/* Columns 2, 3, 4: Navigation Link Groups */}
+            <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-6">
+              {/* Column 2: CORE COURSES */}
               <div>
-                <FooterHeading title="Courses" />
-                <ul className="mt-6 space-y-3 text-sm text-slate-300/80">
+                <FooterColumnHeading title="Core Courses" />
+                <ul className="mt-6 space-y-3 text-[13.5px] text-slate-300/85">
                   {COURSE_LINKS.map((item) => (
                     <li key={item.hash}>
                       <Link
                         to="/classes"
                         hash={item.hash}
-                        className="transition-colors hover:text-gold"
+                        className="transition-colors hover:text-[#F5B841]"
                       >
                         {item.label}
                       </Link>
@@ -257,26 +220,26 @@ export function SiteFooter() {
                 </ul>
               </div>
 
-              {/* Column 2: Studio & Work */}
+              {/* Column 3: STUDIO & WORK */}
               <div>
-                <FooterHeading title="Studio & Work" />
-                <ul className="mt-6 space-y-3 text-sm text-slate-300/80">
+                <FooterColumnHeading title="Studio & Work" />
+                <ul className="mt-6 space-y-3 text-[13.5px] text-slate-300/85">
                   <li>
                     <Link
                       to="/classes"
                       hash="bridal-makeup"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F5B841]"
                     >
-                      Bridal Artistry <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                      Bridal Artistry <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
                     </Link>
                   </li>
                   <li>
                     <Link
                       to="/classes"
                       hash="hd-makeup"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F5B841]"
                     >
-                      HD Camera Looks <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                      HD Camera Looks <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
                     </Link>
                   </li>
                   <li>
@@ -284,9 +247,9 @@ export function SiteFooter() {
                       href={s.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F5B841]"
                     >
-                      Instagram (@mana_praveen) <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                      Instagram (@mana_praveen) <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
                     </a>
                   </li>
                   <li>
@@ -294,9 +257,9 @@ export function SiteFooter() {
                       href={GOOGLE_SHARE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F5B841]"
                     >
-                      Google Studio Profile <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                      Google Studio Profile <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
                     </a>
                   </li>
                   <li>
@@ -304,30 +267,30 @@ export function SiteFooter() {
                       href={whatsappLink(s.whatsapp, "Hello Praveen Artistry, I'd like to enquire about classes.")}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F5B841]"
                     >
-                      WhatsApp Admissions <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                      WhatsApp Admissions <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
                     </a>
                   </li>
                 </ul>
               </div>
 
-              {/* Column 3: Academy */}
+              {/* Column 4: ACADEMY */}
               <div>
-                <FooterHeading title="Academy" />
-                <ul className="mt-6 space-y-3 text-sm text-slate-300/80">
+                <FooterColumnHeading title="Academy" />
+                <ul className="mt-6 space-y-3 text-[13.5px] text-slate-300/85">
                   <li>
-                    <Link to="/" className="transition-colors hover:text-gold">
-                      Home
+                    <Link to="/" className="transition-colors hover:text-[#F5B841]">
+                      Home Platform
                     </Link>
                   </li>
                   <li>
-                    <Link to="/about" className="transition-colors hover:text-gold">
+                    <Link to="/about" className="transition-colors hover:text-[#F5B841]">
                       About Praveen
                     </Link>
                   </li>
                   <li>
-                    <Link to="/classes" className="transition-colors hover:text-gold">
+                    <Link to="/classes" className="transition-colors hover:text-[#F5B841]">
                       Beauty Classes
                     </Link>
                   </li>
@@ -335,7 +298,7 @@ export function SiteFooter() {
                     <button
                       type="button"
                       onClick={() => setEnquiryOpen(true)}
-                      className="cursor-pointer text-left transition-colors hover:text-gold"
+                      className="cursor-pointer text-left transition-colors hover:text-[#F5B841]"
                     >
                       Quick Enquiry
                     </button>
@@ -343,9 +306,9 @@ export function SiteFooter() {
                   <li>
                     <a
                       href={telLink(STUDIO_PHONE)}
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F5B841]"
                     >
-                      Call Studio <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                      Schedule Call <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
                     </a>
                   </li>
                 </ul>
@@ -353,36 +316,33 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Bottom copyright bar */}
-          <div className="mt-16 flex flex-col items-start justify-between gap-3 pt-4 text-xs text-slate-400/80 sm:flex-row sm:items-center">
+          {/* Copyright row sitting cleanly inside the bottom golden wave zone */}
+          <div className="mt-20 pt-2 text-[12px] text-slate-300/75">
             <p>© {new Date().getFullYear()} Praveen Artistry. All Rights Reserved.</p>
-            <p className="text-[0.7rem] tracking-[0.15em] uppercase text-slate-400/70">
-              Makeup School &amp; Studio
-            </p>
           </div>
         </div>
       </footer>
 
-      {/* Left-edge sticky Quick Enquiry gold tab */}
+      {/* Sticky Left-Edge Gold "QUICK ENQUIRY" Tab */}
       <button
         type="button"
         onClick={() => setEnquiryOpen(true)}
-        aria-label="Open quick enquiry form"
-        className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 cursor-pointer items-center gap-2 rounded-r-md bg-gradient-to-b from-gold-soft via-gold to-gold-deep px-2.5 py-4 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-primary-foreground shadow-[0_8px_28px_rgba(214,183,121,0.38)] transition-transform duration-300 hover:translate-x-0.5 sm:flex"
+        aria-label="Open Quick Enquiry"
+        className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 cursor-pointer items-center gap-2 rounded-r-md bg-gradient-to-b from-[#FDE047] via-[#F5B841] to-[#E59E1B] px-2 py-4 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0A0F1E] shadow-[0_0_24px_rgba(245,184,65,0.45)] transition-transform duration-300 hover:translate-x-0.5 sm:flex"
         style={{ writingMode: "vertical-rl" }}
       >
-        <Mail className="h-3.5 w-3.5 rotate-90" />
+        <Mail className="h-3.5 w-3.5 rotate-90 stroke-[2.2]" />
         <span>Quick Enquiry</span>
       </button>
 
-      {/* Quick Enquiry Modal */}
+      {/* Quick Enquiry Dialog */}
       <Dialog open={enquiryOpen} onOpenChange={setEnquiryOpen}>
-        <DialogContent className="max-w-xl border-gold/30 bg-surface text-foreground">
+        <DialogContent className="max-w-xl border-[#F5B841]/30 bg-surface text-foreground">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl text-foreground">Quick Enquiry</DialogTitle>
             <DialogDescription className="text-muted-foreground">
-              Send us your details and our academy team will call you back, or reach us at{" "}
-              <a href={telLink(STUDIO_PHONE)} className="text-gold underline-offset-4 hover:underline">
+              Send us your details and our academy team will call you back, or call{" "}
+              <a href={telLink(STUDIO_PHONE)} className="text-[#F5B841] underline-offset-4 hover:underline">
                 {STUDIO_PHONE}
               </a>
               .
