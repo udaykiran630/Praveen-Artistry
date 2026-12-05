@@ -1,9 +1,106 @@
 import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { DEFAULT_COURSES, DEFAULT_SETTINGS, type Batch } from "./defaults";
 import { getCourses, getCourseBySlug, getGallery, getSettings, getTestimonials } from "./site.functions";
 
-export const coursesQuery = queryOptions({ queryKey: ["courses"], queryFn: () => getCourses() });
+async function fetchCoursesClient() {
+  try {
+    const [{ data: courses, error }, { data: batches }] = await Promise.all([
+      supabase.from("courses").select("*").eq("is_active", true).order("sort_order"),
+      supabase.from("batches").select("*").order("start_date", { ascending: true, nullsFirst: false }),
+    ]);
+    if (error || !courses || courses.length === 0) {
+      return { courses: DEFAULT_COURSES, batches: batches ?? [] };
+    }
+    return { courses, batches: batches ?? [] };
+  } catch {
+    return { courses: DEFAULT_COURSES, batches: [] as Batch[] };
+  }
+}
+
+async function fetchCourseBySlugClient(slug: string) {
+  try {
+    const { data: course } = await supabase
+      .from("courses")
+      .select("*")
+      .eq("slug", slug)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    const matchedCourse = course || DEFAULT_COURSES.find((c) => c.slug === slug) || null;
+    if (!matchedCourse) return { course: null, batches: [] as Batch[] };
+
+    const { data: batches } = await supabase
+      .from("batches")
+      .select("*")
+      .eq("course_id", matchedCourse.id)
+      .order("start_date", { ascending: true, nullsFirst: false });
+
+    return { course: matchedCourse, batches: batches ?? [] };
+  } catch {
+    const fallback = DEFAULT_COURSES.find((c) => c.slug === slug) || null;
+    return { course: fallback, batches: [] as Batch[] };
+  }
+}
+
+async function fetchGalleryClient() {
+  try {
+    const { data } = await supabase
+      .from("gallery_items")
+      .select("*")
+      .order("sort_order")
+      .order("created_at", { ascending: false });
+    return data ?? [];
+  } catch {
+    return [];
+  }
+}
+
+async function fetchTestimonialsClient() {
+  try {
+    const { data } = await supabase
+      .from("testimonials")
+      .select("*")
+      .eq("is_published", true)
+      .order("sort_order")
+      .order("created_at", { ascending: false });
+    return data ?? [];
+  } catch {
+    return [];
+  }
+}
+
+async function fetchSettingsClient() {
+  try {
+    const { data } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle();
+    return data || DEFAULT_SETTINGS;
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
+
+export const coursesQuery = queryOptions({
+  queryKey: ["courses"],
+  queryFn: () => (typeof window !== "undefined" ? fetchCoursesClient() : getCourses()),
+});
+
 export const courseQuery = (slug: string) =>
-  queryOptions({ queryKey: ["course", slug], queryFn: () => getCourseBySlug({ data: { slug } }) });
-export const galleryQuery = queryOptions({ queryKey: ["gallery"], queryFn: () => getGallery() });
-export const testimonialsQuery = queryOptions({ queryKey: ["testimonials"], queryFn: () => getTestimonials() });
-export const settingsQuery = queryOptions({ queryKey: ["settings"], queryFn: () => getSettings() });
+  queryOptions({
+    queryKey: ["course", slug],
+    queryFn: () => (typeof window !== "undefined" ? fetchCourseBySlugClient(slug) : getCourseBySlug({ data: { slug } })),
+  });
+
+export const galleryQuery = queryOptions({
+  queryKey: ["gallery"],
+  queryFn: () => (typeof window !== "undefined" ? fetchGalleryClient() : getGallery()),
+});
+
+export const testimonialsQuery = queryOptions({
+  queryKey: ["testimonials"],
+  queryFn: () => (typeof window !== "undefined" ? fetchTestimonialsClient() : getTestimonials()),
+});
+
+export const settingsQuery = queryOptions({
+  queryKey: ["settings"],
+  queryFn: () => (typeof window !== "undefined" ? fetchSettingsClient() : getSettings()),
+});

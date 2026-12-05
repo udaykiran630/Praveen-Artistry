@@ -26,8 +26,12 @@ export function EnquiryForm({ topics }: { topics: string[] }) {
       await submit({ data: v });
       setSent(true);
       reset();
-    } catch (err) {
-      setServerError(err instanceof Error ? err.message : "Something went wrong.");
+    } catch {
+      // On static hosting (Netlify Drop / Hostinger), route directly via WhatsApp
+      const text = `Hello Praveen Artistry! Enquiry from ${v.name} (${v.phone})${v.topic ? ` regarding ${v.topic}` : ""}: ${v.message}`;
+      window.open(whatsappLink(settings.whatsapp, text), "_blank", "noopener,noreferrer");
+      setSent(true);
+      reset();
     }
   });
 
