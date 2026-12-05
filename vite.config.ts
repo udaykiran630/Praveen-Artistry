@@ -1,9 +1,21 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-const preset = process.env["VERCEL"] ? "vercel" : process.env["NITRO_PRESET"];
+const isVercel = Boolean(process.env["VERCEL"]);
+const preset = isVercel ? "vercel" : process.env["NITRO_PRESET"];
 
 export default defineConfig({
-  ...(preset ? { nitro: { preset } } : {}),
+  nitro: {
+    ...(preset ? { preset } : {}),
+    ...(!isVercel
+      ? {
+          output: {
+            dir: "dist",
+            publicDir: "dist/public",
+            serverDir: "dist/server",
+          },
+        }
+      : {}),
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
