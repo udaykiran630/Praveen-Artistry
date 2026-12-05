@@ -24,6 +24,9 @@ export function PageHero({
       <motion.img
         src={image}
         alt=""
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
         style={{ y }}
         className="absolute inset-0 h-[120%] w-full object-cover object-[center_25%] opacity-60"
       />
@@ -38,22 +41,22 @@ export function PageHero({
       />
       <div className="relative z-10 mx-auto w-full max-w-330 px-5 text-center md:px-6">
         <motion.span
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.25 }}
           className="nvj-pill-eyebrow"
         >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B] shadow-[0_0_8px_#FBC44B]" />
           {eyebrow}
         </motion.span>
         <h1 className="mx-auto mt-6 max-w-4xl font-display text-4xl font-bold uppercase leading-[1.2] tracking-[0.03em] text-white md:text-6xl">
-          <RevealText text={title} delay={0.1} />
+          <RevealText text={title} delay={0.02} />
         </h1>
         {subtitle && (
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.4 }}
+            transition={{ duration: 0.28, delay: 0.06 }}
             className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-slate-300"
           >
             {subtitle}

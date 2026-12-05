@@ -14,7 +14,8 @@ export function CourseCard({ course, index }: { course: Course; index: number })
         <img
           src={courseImage(course)}
           alt={course.title}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           className="h-full w-full object-cover object-[center_25%] transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-linear-to-t from-[#040D1E] via-[#040D1E]/35 to-transparent" />

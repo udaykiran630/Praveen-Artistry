@@ -39,10 +39,10 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             key={item.id}
             type="button"
             layout
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, delay: Math.min(idx, 8) * 0.04 }}
+            transition={{ duration: 0.26, delay: Math.min(idx, 5) * 0.025 }}
             onClick={() => setOpen(idx)}
             className="nvj-bento-card group relative z-20 mb-5 block w-full break-inside-avoid bg-[#040D1E] text-left"
             aria-label={`Open ${item.caption || labelFor(item.category)} photo`}
@@ -50,7 +50,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             <img
               src={item.image_url}
               alt={item.caption || labelFor(item.category)}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               className="w-full transition-transform duration-[1.4s] ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 flex items-end justify-between bg-veil-bottom p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">

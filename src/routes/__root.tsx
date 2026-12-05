@@ -12,12 +12,15 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import heroImg from "@/assets/hero-bride.jpg";
+import logoImg from "@/assets/logo.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { GlobalParticleCanvas } from "@/components/site/GlobalParticleCanvas";
+import { PagePreloader } from "@/components/site/PagePreloader";
 
 function NotFoundComponent() {
   return (
@@ -99,6 +102,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
+      { rel: "preload", as: "image", href: logoImg, fetchPriority: "high" },
+      { rel: "preload", as: "image", href: heroImg, fetchPriority: "high" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -141,6 +146,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {!isBackOffice && <PagePreloader />}
       {!isBackOffice && <GlobalParticleCanvas />}
       {!isBackOffice && <SiteHeader />}
       <main className="relative z-10">

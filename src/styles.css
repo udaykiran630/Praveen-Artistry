@@ -270,3 +270,40 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
+
+@keyframes nvjPreloaderLogo {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 8px rgba(251, 196, 75, 0.15));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(251, 196, 75, 0.35));
+  }
+}
+
+@keyframes nvjPreloaderBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.nvj-preloader-logo {
+  animation: nvjPreloaderLogo 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nvj-preloader-bar {
+  animation: nvjPreloaderBar 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvj-preloader-logo,
+  .nvj-preloader-bar {
+    animation: none;
+  }
+}

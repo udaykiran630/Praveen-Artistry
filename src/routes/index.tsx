@@ -55,6 +55,9 @@ function Hero() {
       <motion.img
         src={heroImg}
         alt="Bride with luxurious bridal makeup and gold jewellery"
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
         style={{ y, scale }}
         className="absolute inset-0 hidden h-full w-full object-cover object-[72%_20%] opacity-100 md:block"
       />
@@ -74,6 +77,9 @@ function Hero() {
           <img
             src={heroImg}
             alt="Bride with luxurious bridal makeup and gold jewellery"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             className="h-48 w-full object-cover object-[68%_18%] sm:h-60"
           />
           <div
@@ -82,44 +88,29 @@ function Hero() {
           />
         </div>
 
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9 }}
-          className="nvj-pill-eyebrow px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px]"
-        >
+        <span className="nvj-pill-eyebrow px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px]">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B] shadow-[0_0_8px_#FBC44B]" />
           Praveen Artistry · Makeup School &amp; Studio
-        </motion.span>
+        </span>
         <h1 className="mt-3.5 max-w-4xl font-display text-[1.85rem] font-extrabold uppercase leading-[1.1] tracking-[0.03em] text-white sm:text-5xl md:mt-7 lg:text-[4.25rem]">
-          <RevealText text="MASTER THE" delay={0.15} />
+          <RevealText text="MASTER THE" delay={0} />
           <br />
-          <RevealText text="ART OF" delay={0.3} />{" "}
+          <RevealText text="ART OF" delay={0.02} />{" "}
           <span className="text-gold-gradient">
-            <RevealText text="Beauty" delay={0.45} />
+            <RevealText text="Beauty" delay={0.04} />
           </span>
         </h1>
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.8 }}
-          className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 md:mt-6 md:text-lg md:leading-[1.8]"
-        >
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 md:mt-6 md:text-lg md:leading-[1.8]">
           Discover Your Passion. Learn Professional Makeup. Create Your Future.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.0 }}
-          className="mt-5 grid grid-cols-1 gap-2.5 sm:flex sm:flex-row sm:gap-4 md:mt-9"
-        >
+        </p>
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:flex sm:flex-row sm:gap-4 md:mt-9">
           <Button asChild variant="gold" size="xl" className="h-11 px-5 text-xs md:h-14 md:px-9 md:text-[13px]">
             <Link to="/classes">Explore Beauty Classes</Link>
           </Button>
           <Button asChild variant="goldOutline" size="xl" className="h-11 px-5 text-xs md:h-14 md:px-9 md:text-[13px]">
             <Link to="/register">Join Our Academy</Link>
           </Button>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );
@@ -140,7 +131,7 @@ function Home() {
         <div className="relative z-10 mx-auto grid max-w-330 items-center gap-14 px-5 md:grid-cols-12 md:px-6">
           <Reveal className="md:col-span-5">
             <div className="frame-gold relative z-20">
-              <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="lazy" className="aspect-4/5 w-full object-cover" />
+              <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="eager" decoding="async" className="aspect-4/5 w-full object-cover" />
             </div>
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
@@ -181,7 +172,7 @@ function Home() {
           </div>
           <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {data.courses.map((c, i) => (
-              <Reveal key={c.id} delay={(i % 3) * 0.08}>
+              <Reveal key={c.id} delay={(i % 3) * 0.03}>
                 <CourseCard course={c} index={i} />
               </Reveal>
             ))}
