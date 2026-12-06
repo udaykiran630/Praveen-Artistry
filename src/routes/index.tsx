@@ -12,6 +12,7 @@ import { usePreloaderReady } from "@/components/site/PagePreloader";
 import { Reveal, RevealText } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { TestimonialSlider } from "@/components/site/TestimonialSlider";
+import { UpcomingEventsStrip } from "@/components/site/UpcomingEventsStrip";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
 import { StudioServicesSection } from "@/components/site/StudioServicesSection";
 import { GoogleReviewsSection } from "@/components/site/GoogleReviewsSection";
@@ -141,6 +142,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <UpcomingEventsStrip />
 
       {/* Intro */}
       <section className="relative overflow-hidden bg-transparent py-10 md:py-16">

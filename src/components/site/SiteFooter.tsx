@@ -248,6 +248,11 @@ export function SiteFooter() {
                     </Link>
                   </li>
                   <li>
+                    <Link to="/masterclass" className="transition-colors hover:text-[#F5B841]">
+                      Vijayawada Master Class
+                    </Link>
+                  </li>
+                  <li>
                     <Link to="/classes" className="transition-colors hover:text-[#F5B841]">
                       Beauty Classes
                     </Link>
