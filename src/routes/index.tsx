@@ -141,8 +141,8 @@ function Home() {
 
   return (
     <>
-      <Hero />
       <UpcomingEventsStrip />
+      <Hero />
 
       {/* Intro */}
       <section className="relative overflow-hidden bg-transparent py-10 md:py-16">

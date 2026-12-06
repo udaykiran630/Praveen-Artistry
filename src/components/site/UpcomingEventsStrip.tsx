@@ -249,7 +249,7 @@ export function UpcomingEventsStrip() {
         {/* Scrollable Event & Batch Cards Rail */}
         <div
           ref={railRef}
-          className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
+          className="nvj-no-scrollbar mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
         >
           {visibleCards.length > 0 ? (
             visibleCards.map((card) => (
