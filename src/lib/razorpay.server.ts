@@ -46,13 +46,13 @@ function getRazorpayCredentials(env?: unknown): {
   const envObj = (typeof env === "object" && env !== null ? env : {}) as EnvMap;
   const keyId =
     (typeof envObj["RAZORPAY_KEY_ID"] === "string" && envObj["RAZORPAY_KEY_ID"]) ||
-    (typeof process !== "undefined" ? process.env["RAZORPAY_KEY_ID"] : undefined) ||
-    readLocalDotEnv("RAZORPAY_KEY_ID");
+    readLocalDotEnv("RAZORPAY_KEY_ID") ||
+    (typeof process !== "undefined" ? process.env["RAZORPAY_KEY_ID"] : undefined);
 
   const keySecret =
     (typeof envObj["RAZORPAY_KEY_SECRET"] === "string" && envObj["RAZORPAY_KEY_SECRET"]) ||
-    (typeof process !== "undefined" ? process.env["RAZORPAY_KEY_SECRET"] : undefined) ||
-    readLocalDotEnv("RAZORPAY_KEY_SECRET");
+    readLocalDotEnv("RAZORPAY_KEY_SECRET") ||
+    (typeof process !== "undefined" ? process.env["RAZORPAY_KEY_SECRET"] : undefined);
 
   return { keyId, keySecret };
 }
@@ -161,7 +161,10 @@ export async function handleCreateOrder(request: Request, env?: unknown): Promis
 
     if (rzpRes.status === 401) {
       return jsonResponse(
-        { error: data.error?.description || "Razorpay authentication failed." },
+        {
+          error:
+            "Razorpay Authentication failed (401): The Key ID and Key Secret in .env were rejected by Razorpay. Please copy or regenerate your active Test Key ID & Secret in Razorpay Dashboard -> Account & Settings -> API Keys and update .env.",
+        },
         401,
       );
     }
