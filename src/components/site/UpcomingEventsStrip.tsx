@@ -43,7 +43,7 @@ const EVENT_CARDS: FeaturedEventCard[] = [
     title: "One-Day Look & Learn Vijayawada Master Class",
     schedule: "Full-Day Saree Draping Workshop • Limited Seats",
     locationLabel: "Vijayawada • Diamond / Gold / Silver",
-    highlightNote: "Box Pre Pleating • Puffy Pleats • Lunch*",
+    highlightNote: "Box Pre Pleating • Puffy Pleats • Certificate",
     priceNote: "From ₹499/-",
     ctaLabel: "Book Now",
     to: "/masterclass",

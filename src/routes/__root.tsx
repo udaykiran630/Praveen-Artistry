@@ -111,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2", sizes: "180x180" },
       { rel: "shortcut icon", href: "/favicon.ico?v=2", type: "image/x-icon" },
     ],
+    scripts: [{ src: "https://checkout.razorpay.com/v1/checkout.js", defer: true }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

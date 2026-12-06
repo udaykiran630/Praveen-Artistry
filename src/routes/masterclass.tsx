@@ -1,22 +1,28 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  AlertCircle,
   ArrowRight,
   Award,
   Camera,
   Check,
   CheckCircle2,
   Copy,
+  CreditCard,
   Crown,
   MapPin,
   Phone,
+  ShieldCheck,
   Sparkles,
-  Utensils,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import vijayawadaHeroImg from "@/assets/vijayawada-hero.jpg";
 import masterclassLookGoldImg from "@/assets/masterclass-look-gold.jpg";
 import masterclassLookOrangeImg from "@/assets/masterclass-look-orange.jpg";
+import {
+  RazorpayCheckoutButton,
+  type VerifiedPaymentResult,
+} from "@/components/site/RazorpayCheckoutButton";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -48,6 +54,7 @@ interface PassTier {
   id: "diamond" | "gold" | "silver";
   name: string;
   price: string;
+  amountPaise: number;
   seatZone: string;
   recommended?: boolean;
   perks: string[];
@@ -58,6 +65,7 @@ const PASS_TIERS: PassTier[] = [
     id: "diamond",
     name: "Diamond",
     price: "₹1,599/-",
+    amountPaise: 159900,
     seatZone: "Exclusive Front Rows",
     recommended: true,
     perks: [
@@ -66,13 +74,13 @@ const PASS_TIERS: PassTier[] = [
       "Certificate",
       "Photography With SARIDHA Mam",
       "Theatre Seating For Your Diamond Students",
-      "Meals Included (Relish lunch)",
     ],
   },
   {
     id: "gold",
     name: "Gold",
     price: "₹999/-",
+    amountPaise: 99900,
     seatZone: "Middle Rows",
     perks: [
       "Middle rows",
@@ -80,13 +88,13 @@ const PASS_TIERS: PassTier[] = [
       "Certificate",
       "Photography With SARIDHA Mam",
       "Theatre Seating For Your Gold Students",
-      "Meals Included (Relish lunch)",
     ],
   },
   {
     id: "silver",
     name: "Silver",
     price: "₹499/-",
+    amountPaise: 49900,
     seatZone: "Back Rows",
     perks: [
       "Back rows",
@@ -130,6 +138,12 @@ const CONFIRMATION_STEPS = [
 
 function MasterClassPage() {
   const [selectedTier, setSelectedTier] = useState<PassTier>(PASS_TIERS[0]!);
+  const [studentName, setStudentName] = useState("");
+  const [studentPhone, setStudentPhone] = useState("");
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [verifiedReceipt, setVerifiedReceipt] = useState<
+    (VerifiedPaymentResult & { tierName: string; price: string }) | null
+  >(null);
   const [copied, setCopied] = useState(false);
 
   const upiPhone = "8019208036";
@@ -144,9 +158,21 @@ function MasterClassPage() {
     }
   };
 
+  const handlePaymentSuccess = (tier: PassTier, result: VerifiedPaymentResult) => {
+    setPaymentError(null);
+    setSelectedTier(tier);
+    setVerifiedReceipt({
+      ...result,
+      tierName: tier.name,
+      price: tier.price,
+    });
+  };
+
   const whatsappBookingHref = whatsappLink(
     `+91${upiPhone}`,
-    `Hello Praveen Artistry, I want to book the ${selectedTier.name} (${selectedTier.price}) pass for Pleats By Saridha — Vijayawada One-Day Look & Learn Master Class. Here are my payment confirmation details:`,
+    verifiedReceipt
+      ? `Hello Praveen Artistry, my Razorpay payment is complete for ${verifiedReceipt.tierName} (${verifiedReceipt.price}) — Vijayawada Master Class. Order ID: ${verifiedReceipt.orderId}, Payment ID: ${verifiedReceipt.paymentId}. Name: ${studentName || "N/A"}, Phone: ${studentPhone || "N/A"}.`
+      : `Hello Praveen Artistry, I want to book the ${selectedTier.name} (${selectedTier.price}) pass for Pleats By Saridha — Vijayawada One-Day Look & Learn Master Class. Name: ${studentName || ""}, Contact: ${studentPhone || ""}`,
   );
 
   return (
@@ -171,19 +197,16 @@ function MasterClassPage() {
         />
 
         <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
-          {/* Top Crimson-Gold Pill Badge */}
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FBC44B]/45 bg-[#5E161B]/90 px-4 py-1.5 font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#FFE599] shadow-[0_6px_24px_rgba(0,0,0,0.45)] sm:text-xs">
             <Sparkles className="h-3.5 w-3.5 text-[#FBC44B]" />
             Pleats By Saridha · Look &amp; Learn
           </span>
 
-          {/* Location Pin Label */}
-          <div className="mt-5 inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-[0.14em] text-[#FFE599] uppercase sm:text-sm">
+          <div className="mt-5 inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#FFE599] sm:text-sm">
             <MapPin className="h-3.5 w-3.5 text-[#FBC44B]" />
             <span>Live In</span>
           </div>
 
-          {/* Corner-Framed Giant City Display Headline */}
           <div className="relative mt-2.5 px-6 py-3 sm:px-14 sm:py-5">
             <span aria-hidden className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l-2 border-t-2 border-[#FBC44B]" />
             <span aria-hidden className="pointer-events-none absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-[#FBC44B]" />
@@ -195,20 +218,17 @@ function MasterClassPage() {
             </h1>
           </div>
 
-          {/* Workshop Subtitle */}
           <p className="mt-4 font-display text-base font-bold text-white sm:text-xl md:text-2xl">
             One-Day Look &amp; Learn Master Class with Saridha Mam
           </p>
 
-          {/* Warm Amber Detail Strip */}
           <p className="mt-2 font-display text-xs font-medium tracking-[0.06em] text-[#FBC44B] sm:text-sm">
             Box Pre Pleating &amp; Puffy Pleats Saree Draping · Hosted by Praveen Artistry
           </p>
 
-          {/* Hero Action Buttons */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-4">
             <Button asChild variant="gold" size="xl" className="h-11 px-6 text-xs md:h-12 md:text-[13px]">
-              <a href="#tiers">View Seat Passes (From ₹499)</a>
+              <a href="#tiers">Book Seat Pass (From ₹499)</a>
             </Button>
             <Button asChild variant="goldOutline" size="xl" className="h-11 px-6 text-xs md:h-12 md:text-[13px]">
               <a href="#payment">Payment &amp; Seat Booking</a>
@@ -216,13 +236,13 @@ function MasterClassPage() {
           </div>
 
           <div className="mt-6 h-0.5 w-36 rounded-full bg-linear-to-r from-transparent via-[#FBC44B] to-transparent opacity-80" />
-          <p className="mt-2 text-[11px] font-medium tracking-wider text-slate-300/80 uppercase">
+          <p className="mt-2 text-[11px] font-medium uppercase tracking-wider text-slate-300/80">
             Very Limited Seats Available
           </p>
         </div>
       </section>
 
-      {/* Seat Categories & Pricing Tiers (Diamond / Gold / Silver) */}
+      {/* Seat Categories & Direct Razorpay Package Booking */}
       <section id="tiers" className="relative scroll-mt-24 overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
@@ -231,7 +251,7 @@ function MasterClassPage() {
             eyebrow="Seat Categories"
             title="Choose your"
             accent="Master Class pass."
-            intro="Select Diamond, Gold, or Silver theatre seating. Full payment confirms your seat in the upcoming Vijayawada session."
+            intro="Click any package below to pay securely via Razorpay Checkout and reserve your theatre seat in the Vijayawada session."
           />
 
           <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-3 md:gap-6">
@@ -282,22 +302,77 @@ function MasterClassPage() {
                     </ul>
                   </div>
 
-                  <a
-                    href="#payment"
-                    onClick={() => setSelectedTier(tier)}
+                  <RazorpayCheckoutButton
+                    amountPaise={tier.amountPaise}
+                    itemTitle={`Pleats By Saridha — ${tier.name} Pass (${tier.price})`}
+                    description={`Vijayawada Master Class · ${tier.seatZone}`}
+                    receipt={`mc_${tier.id}_${Date.now()}`}
+                    notes={{
+                      pass: tier.name,
+                      event: "Vijayawada One-Day Look & Learn Master Class",
+                      student: studentName || "Guest",
+                    }}
+                    prefill={{
+                      name: studentName.trim(),
+                      contact: studentPhone.trim(),
+                    }}
+                    onBeforeCheckout={() => {
+                      setSelectedTier(tier);
+                      setPaymentError(null);
+                    }}
+                    onSuccess={(result) => handlePaymentSuccess(tier, result)}
+                    onError={(msg) => setPaymentError(msg)}
                     className={cn(
-                      "mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.1em] transition-all",
+                      "mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.1em] transition-all",
                       isSelected || tier.recommended
                         ? "bg-linear-to-r from-[#FFD56B] to-[#FBC44B] text-[#040D1E] shadow-[0_4px_18px_rgba(251,196,75,0.35)] hover:opacity-95"
                         : "border border-[#FBC44B]/45 bg-[#FBC44B]/10 text-[#FBC44B] hover:bg-[#FBC44B] hover:text-[#040D1E]",
                     )}
                   >
                     Book {tier.name} Pass <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
+                  </RazorpayCheckoutButton>
                 </Reveal>
               );
             })}
           </div>
+
+          {paymentError && (
+            <div
+              role="alert"
+              className="mx-auto mt-6 flex max-w-2xl items-start gap-3 rounded-xl border border-rose-500/40 bg-rose-950/50 p-4 text-xs text-rose-200 sm:text-sm"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <div className="space-y-1">
+                <p className="font-semibold text-white">Razorpay Checkout notice</p>
+                <p>{paymentError}</p>
+              </div>
+            </div>
+          )}
+
+          {verifiedReceipt && (
+            <div className="mx-auto mt-6 max-w-2xl rounded-xl border border-emerald-500/45 bg-emerald-950/45 p-5 text-sm text-emerald-100">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <p className="font-display text-base font-bold uppercase tracking-wider text-white">
+                    Payment Verified — {verifiedReceipt.tierName} ({verifiedReceipt.price})
+                  </p>
+                  <p className="text-xs text-emerald-200/90 break-all">
+                    Order ID: <span className="font-mono font-semibold text-white">{verifiedReceipt.orderId}</span> · Payment ID:{" "}
+                    <span className="font-mono font-semibold text-white">{verifiedReceipt.paymentId}</span>
+                  </p>
+                  <a
+                    href={whatsappBookingHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-2 rounded-md bg-emerald-500 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#040D1E] hover:bg-emerald-400"
+                  >
+                    Share Receipt on WhatsApp <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -335,13 +410,9 @@ function MasterClassPage() {
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FBC44B]/30 bg-[#FBC44B]/10 px-3 py-1 text-[#FFE599]">
                   <Camera className="h-3.5 w-3.5 text-[#FBC44B]" /> Photography With Saridha Mam
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FBC44B]/30 bg-[#FBC44B]/10 px-3 py-1 text-[#FFE599]">
-                  <Utensils className="h-3.5 w-3.5 text-[#FBC44B]" /> Relish Lunch (Diamond &amp; Gold)
-                </span>
               </div>
             </div>
 
-            {/* Clean Lookbook Showcase */}
             <div className="grid min-w-0 grid-cols-2 gap-4 lg:col-span-6">
               <Reveal className="frame-gold">
                 <img
@@ -374,21 +445,96 @@ function MasterClassPage() {
             <div className="text-center">
               <span className="nvj-pill-eyebrow px-3 py-1 text-[10px] sm:px-4.5 sm:py-1.5 sm:text-[11px]">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FBC44B]" />
-                Registration Advance
+                Registration &amp; Payment
               </span>
               <h2 className="mt-4 font-display text-2xl font-bold uppercase tracking-[0.03em] text-white sm:text-3xl">
                 Confirm your <span className="text-gold-gradient">{selectedTier.name} ({selectedTier.price})</span> seat
               </h2>
               <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-slate-300 sm:text-sm">
-                Any category requires full payment upfront. Very limited seats are available.
+                Pay online via Razorpay Checkout for instant order verification, or transfer via PhonePe / Google Pay below.
               </p>
             </div>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-6">
-              {/* PhonePe / Google Pay Details */}
+            {/* Quick Student Prefill + Instant Razorpay Button */}
+            <div className="mt-6 rounded-xl border border-[#FBC44B]/30 bg-[#040D1E]/75 p-4 sm:p-6">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="mc-name" className="block font-display text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    Student Name (Optional for Prefill)
+                  </label>
+                  <input
+                    id="mc-name"
+                    type="text"
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                    placeholder="Full Name"
+                    className="mt-1.5 w-full rounded-md border border-white/15 bg-[#071B38] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#FBC44B] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="mc-phone" className="block font-display text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    Phone Number
+                  </label>
+                  <input
+                    id="mc-phone"
+                    type="tel"
+                    value={studentPhone}
+                    onChange={(e) => setStudentPhone(e.target.value)}
+                    placeholder="+91 98765 43210"
+                    className="mt-1.5 w-full rounded-md border border-white/15 bg-[#071B38] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#FBC44B] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {PASS_TIERS.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setSelectedTier(t)}
+                      className={cn(
+                        "cursor-pointer rounded-full border px-3 py-1 font-display text-[11px] font-bold uppercase transition-all",
+                        selectedTier.id === t.id
+                          ? "border-[#FBC44B] bg-[#FBC44B] text-[#040D1E]"
+                          : "border-white/15 bg-white/5 text-slate-300 hover:border-[#FBC44B]/60",
+                      )}
+                    >
+                      {t.name} {t.price}
+                    </button>
+                  ))}
+                </div>
+
+                <RazorpayCheckoutButton
+                  amountPaise={selectedTier.amountPaise}
+                  itemTitle={`Pleats By Saridha — ${selectedTier.name} Pass (${selectedTier.price})`}
+                  description={`Vijayawada Master Class · ${selectedTier.seatZone}`}
+                  receipt={`mc_${selectedTier.id}_${Date.now()}`}
+                  notes={{
+                    pass: selectedTier.name,
+                    event: "Vijayawada One-Day Look & Learn Master Class",
+                    student: studentName || "Guest",
+                  }}
+                  prefill={{
+                    name: studentName.trim(),
+                    contact: studentPhone.trim(),
+                  }}
+                  onBeforeCheckout={() => setPaymentError(null)}
+                  onSuccess={(result) => handlePaymentSuccess(selectedTier, result)}
+                  onError={(msg) => setPaymentError(msg)}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-linear-to-r from-[#FFD56B] to-[#FBC44B] px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-[0.1em] text-[#040D1E] shadow-[0_4px_18px_rgba(251,196,75,0.4)] transition-transform hover:-translate-y-0.5 sm:w-auto"
+                >
+                  <CreditCard className="h-4 w-4" />
+                  Pay {selectedTier.price} with Razorpay
+                </RazorpayCheckoutButton>
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2 md:gap-6">
+              {/* Manual PhonePe / Google Pay Option */}
               <div className="rounded-xl border border-[#FBC44B]/35 bg-[#040D1E]/75 p-4 sm:p-5">
                 <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#FBC44B]">
-                  PhonePe or Google Pay
+                  PhonePe or Google Pay (Direct Transfer)
                 </p>
                 <div className="mt-2.5 flex items-center justify-between gap-2">
                   <span className="font-display text-2xl font-extrabold tracking-wide text-white">
@@ -407,7 +553,7 @@ function MasterClassPage() {
                   Account Name: ANAPARTHI PRAVEEN KUMAR
                 </p>
                 <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
-                  Selected pass: <span className="font-semibold text-[#FFE599]">{selectedTier.name} ({selectedTier.price})</span>. You can switch category above at any time.
+                  Selected pass: <span className="font-semibold text-[#FFE599]">{selectedTier.name} ({selectedTier.price})</span>. Full payment confirms your seat.
                 </p>
               </div>
 
@@ -429,9 +575,8 @@ function MasterClassPage() {
               </div>
             </div>
 
-            {/* Action CTAs */}
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
-              <Button asChild variant="gold" size="xl" className="h-11 text-xs md:h-12 md:text-[13px]">
+              <Button asChild variant="goldOutline" size="xl" className="h-11 text-xs md:h-12 md:text-[13px]">
                 <a href={whatsappBookingHref} target="_blank" rel="noopener noreferrer">
                   Send Confirmation on WhatsApp
                 </a>
