@@ -158,12 +158,12 @@ export function UpcomingEventsStrip() {
   };
 
   return (
-    <section className="relative z-20 border-b border-white/10 bg-[#051229]/92 py-7 md:py-9">
+    <section className="relative z-20 border-b border-slate-200 bg-white py-7 md:py-9">
       <div className="mx-auto max-w-330 px-4 md:px-6">
         {/* Top Filter Header */}
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#040D1E]/90 p-1">
+            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1">
               {STATUS_TABS.map((tab) => {
                 const active = status === tab.id;
                 return (
@@ -174,8 +174,8 @@ export function UpcomingEventsStrip() {
                     className={cn(
                       "inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 font-display text-[11px] font-bold tracking-[0.04em] transition-all sm:text-xs",
                       active
-                        ? "bg-linear-to-r from-[#FFE599] to-[#FBC44B] text-[#040D1E] shadow-[0_2px_12px_rgba(251,196,75,0.35)]"
-                        : "text-slate-300 hover:bg-white/6 hover:text-white",
+                        ? "bg-linear-to-r from-[#FFE599] to-[#FBC44B] text-[#040D1E] shadow-[0_2px_10px_rgba(251,196,75,0.4)]"
+                        : "text-slate-700 hover:bg-white hover:text-[#040D1E]",
                     )}
                   >
                     {tab.dot && <span className={cn("h-1.5 w-1.5 rounded-full", active ? "bg-[#040D1E]" : tab.dot)} />}
@@ -183,7 +183,7 @@ export function UpcomingEventsStrip() {
                     <span
                       className={cn(
                         "text-[10px]",
-                        active ? "text-[#040D1E]/80" : "text-slate-400",
+                        active ? "text-[#040D1E]/80" : "text-slate-500",
                       )}
                     >
                       {tab.count}
@@ -195,9 +195,9 @@ export function UpcomingEventsStrip() {
 
             <Link
               to="/masterclass"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#FBC44B]/40 bg-[#FBC44B]/12 px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#FBC44B] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
             >
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-3 w-3 text-[#B47C25]" />
               Vijayawada Master Class <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -215,8 +215,8 @@ export function UpcomingEventsStrip() {
                     className={cn(
                       "cursor-pointer rounded-full border px-3 py-1 font-display text-[10.5px] font-semibold tracking-[0.04em] transition-all sm:text-xs",
                       active
-                        ? "border-[#FBC44B] bg-[#0B2246] text-[#FBC44B] shadow-[0_0_12px_rgba(251,196,75,0.22)]"
-                        : "border-white/12 bg-white/4 text-slate-300 hover:border-white/25 hover:text-white",
+                        ? "border-[#071B38] bg-[#071B38] text-[#FBC44B] shadow-sm"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-[#040D1E]",
                     )}
                   >
                     {tag === "all" ? "All Locations & Topics" : tag}
@@ -230,7 +230,7 @@ export function UpcomingEventsStrip() {
                 type="button"
                 onClick={() => scrollRail(-1)}
                 aria-label="Scroll events left"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#071B38] text-slate-200 transition-colors hover:border-[#FBC44B] hover:text-[#FBC44B]"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#071B38] shadow-sm transition-colors hover:border-[#FBC44B] hover:bg-[#071B38] hover:text-[#FBC44B]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -238,7 +238,7 @@ export function UpcomingEventsStrip() {
                 type="button"
                 onClick={() => scrollRail(1)}
                 aria-label="Scroll events right"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#071B38] text-slate-200 transition-colors hover:border-[#FBC44B] hover:text-[#FBC44B]"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#071B38] shadow-sm transition-colors hover:border-[#FBC44B] hover:bg-[#071B38] hover:text-[#FBC44B]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
