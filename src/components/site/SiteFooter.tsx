@@ -44,7 +44,14 @@ function SolidMailIcon({ className }: { className?: string }) {
 
 function GooglePinIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      className={className}
+      aria-hidden
+    >
       <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
       <circle cx="12" cy="11" r="2.2" />
     </svg>
@@ -91,7 +98,8 @@ export function SiteFooter() {
             <div className="lg:col-span-4">
               <Logo imgClassName="h-11 md:h-12" />
               <p className="mt-5 max-w-68.75 text-[13.5px] leading-[1.65] text-slate-300/80">
-                Praveen Artistry Makeup School &amp; Studio — hands-on bridal, HD, party makeup, and professional hairstyling training.
+                Praveen Artistry Makeup School &amp; Studio — hands-on bridal, HD, party makeup, and
+                professional hairstyling training.
               </p>
 
               <ul className="mt-6 space-y-3 text-[13.5px] text-slate-200/95">
@@ -222,7 +230,10 @@ export function SiteFooter() {
                   </li>
                   <li>
                     <a
-                      href={whatsappLink(s.whatsapp, "Hello Praveen Artistry, I'd like to enquire about classes.")}
+                      href={whatsappLink(
+                        s.whatsapp,
+                        "Hello Praveen Artistry, I'd like to enquire about classes.",
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F5B841]"
@@ -250,6 +261,11 @@ export function SiteFooter() {
                   <li>
                     <Link to="/masterclass" className="transition-colors hover:text-[#F5B841]">
                       Vijayawada Master Class
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/warangal" className="transition-colors hover:text-[#F5B841]">
+                      Warangal Seminar
                     </Link>
                   </li>
                   <li>
@@ -302,10 +318,15 @@ export function SiteFooter() {
       <Dialog open={enquiryOpen} onOpenChange={setEnquiryOpen}>
         <DialogContent className="max-w-xl border-[#F5B841]/30 bg-surface text-foreground">
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl text-foreground">Quick Enquiry</DialogTitle>
+            <DialogTitle className="font-display text-2xl text-foreground">
+              Quick Enquiry
+            </DialogTitle>
             <DialogDescription className="text-muted-foreground">
               Send us your details and our academy team will call you back, or call{" "}
-              <a href={telLink(STUDIO_PHONE)} className="text-[#F5B841] underline-offset-4 hover:underline">
+              <a
+                href={telLink(STUDIO_PHONE)}
+                className="text-[#F5B841] underline-offset-4 hover:underline"
+              >
                 {STUDIO_PHONE}
               </a>
               .

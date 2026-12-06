@@ -10,6 +10,7 @@ const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/masterclass", label: "Master Class" },
+  { to: "/warangal", label: "Warangal" },
   { to: "/classes", label: "Beauty Classes" },
   { to: "/courses", label: "Courses" },
   { to: "/gallery", label: "Gallery" },
@@ -18,7 +19,11 @@ const NAV = [
 
 export function Logo({ className, imgClassName }: { className?: string; imgClassName?: string }) {
   return (
-    <Link to="/" className={cn("group inline-flex items-center", className)} aria-label="Praveen Artistry home">
+    <Link
+      to="/"
+      className={cn("group inline-flex items-center", className)}
+      aria-label="Praveen Artistry home"
+    >
       <img
         src={logoImg}
         alt="Praveen Artistry — Make-up School & Studio"
@@ -56,7 +61,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-330 items-center justify-between px-5 md:px-6">
         <Logo />
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.to}

@@ -16,6 +16,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MasterclassRouteImport } from './routes/masterclass'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as WarangalRouteImport } from './routes/warangal'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
 
@@ -54,6 +55,11 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WarangalRoute = WarangalRouteImport.update({
+  id: '/warangal',
+  path: '/warangal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoursesIndexRoute = CoursesIndexRouteImport.update({
   id: '/courses/',
   path: '/courses/',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/masterclass': typeof MasterclassRoute
   '/register': typeof RegisterRoute
+  '/warangal': typeof WarangalRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/masterclass': typeof MasterclassRoute
   '/register': typeof RegisterRoute
+  '/warangal': typeof WarangalRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses': typeof CoursesIndexRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/masterclass': typeof MasterclassRoute
   '/register': typeof RegisterRoute
+  '/warangal': typeof WarangalRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/masterclass'
     | '/register'
+    | '/warangal'
     | '/courses/$slug'
     | '/courses/'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/masterclass'
     | '/register'
+    | '/warangal'
     | '/courses/$slug'
     | '/courses'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/masterclass'
     | '/register'
+    | '/warangal'
     | '/courses/$slug'
     | '/courses/'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   MasterclassRoute: typeof MasterclassRoute
   RegisterRoute: typeof RegisterRoute
+  WarangalRoute: typeof WarangalRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/warangal': {
+      id: '/warangal'
+      path: '/warangal'
+      fullPath: '/warangal'
+      preLoaderRoute: typeof WarangalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/courses/': {
       id: '/courses/'
       path: '/courses'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   MasterclassRoute: MasterclassRoute,
   RegisterRoute: RegisterRoute,
+  WarangalRoute: WarangalRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   CoursesIndexRoute: CoursesIndexRoute,
 }

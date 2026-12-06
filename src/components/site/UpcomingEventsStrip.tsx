@@ -6,10 +6,12 @@ import hdImg from "@/assets/course-hd.jpg";
 import professionalImg from "@/assets/course-professional.jpg";
 import masterclassLookGoldImg from "@/assets/masterclass-look-gold.jpg";
 import masterclassLookOrangeImg from "@/assets/masterclass-look-orange.jpg";
+import alankarBlueImg from "@/assets/alankar-blue.jpg";
 import { cn } from "@/lib/utils";
 
 type StatusFilter = "all" | "masterclass" | "academy" | "upcoming";
-type CityFilter = "all" | "Vijayawada" | "Rajamahendravaram" | "Box Pleating" | "Bridal & HD";
+type CityFilter =
+  "all" | "Vijayawada" | "Warangal" | "Rajamahendravaram" | "Box Pleating" | "Bridal & HD";
 
 interface FeaturedEventCard {
   id: string;
@@ -24,7 +26,7 @@ interface FeaturedEventCard {
   highlightNote: string;
   priceNote: string;
   ctaLabel: string;
-  to: "/masterclass" | "/register";
+  to: "/masterclass" | "/warangal" | "/register";
   search?: { course: string };
   hash?: string;
   featured?: boolean;
@@ -50,6 +52,24 @@ const EVENT_CARDS: FeaturedEventCard[] = [
     featured: true,
     statusTags: ["masterclass", "upcoming"],
     cityTags: ["Vijayawada", "Box Pleating"],
+  },
+  {
+    id: "warangal-alankar",
+    image: alankarBlueImg,
+    imageAlt: "Alankar One Day Seminar in Warangal with Padmaja Sundeep Mam",
+    imagePos: "object-[center_12%]",
+    cityTag: "WARANGAL",
+    badge: "ALANKAR SEMINAR",
+    title: "Alankar One-Day Seminar — Warangal",
+    schedule: "3 January 2027 • Padmaja Sundeep Mam",
+    locationLabel: "Warangal, Telangana • VIP / Gold / Silver / Bronze",
+    highlightNote: "Pro Makeup Hacks • Video Allowed • Lunch & Certificate",
+    priceNote: "From ₹1,500/-",
+    ctaLabel: "Book Now",
+    to: "/warangal",
+    featured: true,
+    statusTags: ["masterclass", "upcoming"],
+    cityTags: ["Warangal"],
   },
   {
     id: "saridha-tiers",
@@ -127,12 +147,34 @@ const EVENT_CARDS: FeaturedEventCard[] = [
 
 const STATUS_TABS: { id: StatusFilter; label: string; count: number; dot?: string }[] = [
   { id: "all", label: "All Events", count: EVENT_CARDS.length },
-  { id: "masterclass", label: "Master Class", count: 2, dot: "bg-rose-400" },
-  { id: "upcoming", label: "Upcoming", count: 3, dot: "bg-emerald-400" },
-  { id: "academy", label: "Academy", count: 3, dot: "bg-[#FBC44B]" },
+  {
+    id: "masterclass",
+    label: "Master Class",
+    count: EVENT_CARDS.filter((c) => c.statusTags.includes("masterclass")).length,
+    dot: "bg-rose-400",
+  },
+  {
+    id: "upcoming",
+    label: "Upcoming",
+    count: EVENT_CARDS.filter((c) => c.statusTags.includes("upcoming")).length,
+    dot: "bg-emerald-400",
+  },
+  {
+    id: "academy",
+    label: "Academy",
+    count: EVENT_CARDS.filter((c) => c.statusTags.includes("academy")).length,
+    dot: "bg-[#FBC44B]",
+  },
 ];
 
-const CITY_FILTERS: CityFilter[] = ["all", "Vijayawada", "Rajamahendravaram", "Box Pleating", "Bridal & HD"];
+const CITY_FILTERS: CityFilter[] = [
+  "all",
+  "Vijayawada",
+  "Warangal",
+  "Rajamahendravaram",
+  "Box Pleating",
+  "Bridal & HD",
+];
 
 /**
  * Interactive horizontal workshops, masterclasses & batches strip placed
@@ -178,13 +220,17 @@ export function UpcomingEventsStrip() {
                         : "text-slate-700 hover:bg-white hover:text-[#040D1E]",
                     )}
                   >
-                    {tab.dot && <span className={cn("h-1.5 w-1.5 rounded-full", active ? "bg-[#040D1E]" : tab.dot)} />}
+                    {tab.dot && (
+                      <span
+                        className={cn(
+                          "h-1.5 w-1.5 rounded-full",
+                          active ? "bg-[#040D1E]" : tab.dot,
+                        )}
+                      />
+                    )}
                     <span>{tab.label}</span>
                     <span
-                      className={cn(
-                        "text-[10px]",
-                        active ? "text-[#040D1E]/80" : "text-slate-500",
-                      )}
+                      className={cn("text-[10px]", active ? "text-[#040D1E]/80" : "text-slate-500")}
                     >
                       {tab.count}
                     </span>
@@ -193,13 +239,22 @@ export function UpcomingEventsStrip() {
               })}
             </div>
 
-            <Link
-              to="/masterclass"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
-            >
-              <Sparkles className="h-3 w-3 text-[#B47C25]" />
-              Vijayawada Master Class <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to="/masterclass"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
+              >
+                <Sparkles className="h-3 w-3 text-[#B47C25]" />
+                Vijayawada Master Class <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/warangal"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
+              >
+                <Sparkles className="h-3 w-3 text-[#B47C25]" />
+                Warangal Seminar <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
           {/* City & Topic Pills Row */}

@@ -385,7 +385,7 @@ function MasterClassPage() {
               <SectionHeading
                 eyebrow="What You Will Learn"
                 title="4 Signature"
-                accent="Draping Techniques."
+                accent="Techniques."
                 intro="Practical one-day look & learn breakdown designed for working makeup artists, bridal stylists, and aspiring drapers."
               />
 
