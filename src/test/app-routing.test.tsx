@@ -22,4 +22,28 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/warangal");
   });
+
+  it("matches a page for /bhimavaram instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/bhimavaram");
+
+    expect(matches.at(-1)?.routeId).toBe("/bhimavaram");
+  });
+
+  it("matches a page for /vijayawada instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/vijayawada");
+
+    expect(matches.at(-1)?.routeId).toBe("/vijayawada");
+  });
+
+  it("matches the hidden admin portal route /studio-leads", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/studio-leads");
+
+    expect(matches.at(-1)?.routeId).toBe("/studio-leads");
+  });
 });

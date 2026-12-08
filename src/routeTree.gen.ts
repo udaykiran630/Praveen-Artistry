@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BhimavaramRouteImport } from './routes/bhimavaram'
 import { Route as ClassesRouteImport } from './routes/classes'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MasterclassRouteImport } from './routes/masterclass'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as StudioLeadsRouteImport } from './routes/studio-leads'
+import { Route as VijayawadaRouteImport } from './routes/vijayawada'
 import { Route as WarangalRouteImport } from './routes/warangal'
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
@@ -28,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BhimavaramRoute = BhimavaramRouteImport.update({
+  id: '/bhimavaram',
+  path: '/bhimavaram',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClassesRoute = ClassesRouteImport.update({
@@ -55,6 +63,16 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioLeadsRoute = StudioLeadsRouteImport.update({
+  id: '/studio-leads',
+  path: '/studio-leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VijayawadaRoute = VijayawadaRouteImport.update({
+  id: '/vijayawada',
+  path: '/vijayawada',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WarangalRoute = WarangalRouteImport.update({
   id: '/warangal',
   path: '/warangal',
@@ -74,11 +92,14 @@ const CoursesSlugRoute = CoursesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/bhimavaram': typeof BhimavaramRoute
   '/classes': typeof ClassesRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/masterclass': typeof MasterclassRoute
   '/register': typeof RegisterRoute
+  '/studio-leads': typeof StudioLeadsRoute
+  '/vijayawada': typeof VijayawadaRoute
   '/warangal': typeof WarangalRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
@@ -86,11 +107,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/bhimavaram': typeof BhimavaramRoute
   '/classes': typeof ClassesRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/masterclass': typeof MasterclassRoute
   '/register': typeof RegisterRoute
+  '/studio-leads': typeof StudioLeadsRoute
+  '/vijayawada': typeof VijayawadaRoute
   '/warangal': typeof WarangalRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses': typeof CoursesIndexRoute
@@ -99,11 +123,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/bhimavaram': typeof BhimavaramRoute
   '/classes': typeof ClassesRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/masterclass': typeof MasterclassRoute
   '/register': typeof RegisterRoute
+  '/studio-leads': typeof StudioLeadsRoute
+  '/vijayawada': typeof VijayawadaRoute
   '/warangal': typeof WarangalRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/courses/': typeof CoursesIndexRoute
@@ -113,11 +140,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/bhimavaram'
     | '/classes'
     | '/contact'
     | '/gallery'
     | '/masterclass'
     | '/register'
+    | '/studio-leads'
+    | '/vijayawada'
     | '/warangal'
     | '/courses/$slug'
     | '/courses/'
@@ -125,11 +155,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/bhimavaram'
     | '/classes'
     | '/contact'
     | '/gallery'
     | '/masterclass'
     | '/register'
+    | '/studio-leads'
+    | '/vijayawada'
     | '/warangal'
     | '/courses/$slug'
     | '/courses'
@@ -137,11 +170,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/bhimavaram'
     | '/classes'
     | '/contact'
     | '/gallery'
     | '/masterclass'
     | '/register'
+    | '/studio-leads'
+    | '/vijayawada'
     | '/warangal'
     | '/courses/$slug'
     | '/courses/'
@@ -150,11 +186,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BhimavaramRoute: typeof BhimavaramRoute
   ClassesRoute: typeof ClassesRoute
   ContactRoute: typeof ContactRoute
   GalleryRoute: typeof GalleryRoute
   MasterclassRoute: typeof MasterclassRoute
   RegisterRoute: typeof RegisterRoute
+  StudioLeadsRoute: typeof StudioLeadsRoute
+  VijayawadaRoute: typeof VijayawadaRoute
   WarangalRoute: typeof WarangalRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
@@ -174,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bhimavaram': {
+      id: '/bhimavaram'
+      path: '/bhimavaram'
+      fullPath: '/bhimavaram'
+      preLoaderRoute: typeof BhimavaramRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/classes': {
@@ -211,6 +257,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio-leads': {
+      id: '/studio-leads'
+      path: '/studio-leads'
+      fullPath: '/studio-leads'
+      preLoaderRoute: typeof StudioLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vijayawada': {
+      id: '/vijayawada'
+      path: '/vijayawada'
+      fullPath: '/vijayawada'
+      preLoaderRoute: typeof VijayawadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/warangal': {
       id: '/warangal'
       path: '/warangal'
@@ -238,11 +298,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BhimavaramRoute: BhimavaramRoute,
   ClassesRoute: ClassesRoute,
   ContactRoute: ContactRoute,
   GalleryRoute: GalleryRoute,
   MasterclassRoute: MasterclassRoute,
   RegisterRoute: RegisterRoute,
+  StudioLeadsRoute: StudioLeadsRoute,
+  VijayawadaRoute: VijayawadaRoute,
   WarangalRoute: WarangalRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   CoursesIndexRoute: CoursesIndexRoute,

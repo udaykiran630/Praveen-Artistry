@@ -269,6 +269,11 @@ export function SiteFooter() {
                     </Link>
                   </li>
                   <li>
+                    <Link to="/bhimavaram" className="transition-colors hover:text-[#F5B841]">
+                      Bhimavaram Seminar
+                    </Link>
+                  </li>
+                  <li>
                     <Link to="/classes" className="transition-colors hover:text-[#F5B841]">
                       Beauty Classes
                     </Link>

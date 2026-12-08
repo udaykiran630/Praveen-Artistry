@@ -17,6 +17,8 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 import vijayawadaHeroImg from "@/assets/vijayawada-hero.jpg";
+import saridhaHeroCutoutImg from "@/assets/saridha-hero-cutout.png";
+import saridhaSareePleatsCutoutImg from "@/assets/saridha-saree-pleats-cutout.png";
 import masterclassLookGoldImg from "@/assets/masterclass-look-gold.jpg";
 import masterclassLookOrangeImg from "@/assets/masterclass-look-orange.jpg";
 import {
@@ -27,6 +29,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { telLink, whatsappLink } from "@/lib/brand";
+import { saveWorkshopPaymentLead } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/masterclass")({
@@ -166,6 +169,15 @@ function MasterClassPage() {
       tierName: tier.name,
       price: tier.price,
     });
+    void saveWorkshopPaymentLead({
+      fullName: studentName,
+      mobile: studentPhone,
+      courseTitle: `Pleats By Saridha — Vijayawada (${tier.name})`,
+      preferredBatch: tier.seatZone,
+      amountInr: Math.round(tier.amountPaise / 100),
+      orderId: result.orderId,
+      paymentId: result.paymentId,
+    });
   };
 
   const whatsappBookingHref = whatsappLink(
@@ -196,7 +208,25 @@ function MasterClassPage() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(251,196,75,0.14)_0%,transparent_62%)]"
         />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center">
+        {/* Background-removed Saridha Mam & Bride portrait anchored cleanly on the left side */}
+        <img
+          src={saridhaHeroCutoutImg}
+          alt="Saridha Mam with bridal saree draping model"
+          loading="eager"
+          decoding="async"
+          className="pointer-events-none absolute bottom-0 left-3 z-10 hidden h-[74%] w-auto max-w-60 object-contain object-bottom drop-shadow-[0_18px_42px_rgba(0,0,0,0.75)] md:block lg:left-8 lg:h-[84%] lg:max-w-72 xl:left-14 xl:h-[88%] xl:max-w-80"
+        />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center md:pl-48 lg:pl-56 xl:pl-36">
+          <div className="mb-4 flex justify-center md:hidden">
+            <img
+              src={saridhaHeroCutoutImg}
+              alt="Saridha Mam with bridal saree draping model"
+              loading="eager"
+              decoding="async"
+              className="h-56 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.7)]"
+            />
+          </div>
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FBC44B]/45 bg-[#5E161B]/90 px-4 py-1.5 font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#FFE599] shadow-[0_6px_24px_rgba(0,0,0,0.45)] sm:text-xs">
             <Sparkles className="h-3.5 w-3.5 text-[#FBC44B]" />
             Pleats By Saridha · Look &amp; Learn
@@ -245,7 +275,7 @@ function MasterClassPage() {
       {/* Seat Categories & Direct Razorpay Package Booking */}
       <section id="tiers" className="relative scroll-mt-24 overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto max-w-330 px-4 md:px-6">
+        <div className="relative z-10 mx-auto max-w-360 px-4 md:px-6">
           <SectionHeading
             align="center"
             eyebrow="Seat Categories"
@@ -254,86 +284,98 @@ function MasterClassPage() {
             intro="Click any package below to pay securely via Razorpay Checkout and reserve your theatre seat in the Vijayawada session."
           />
 
-          <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-3 md:gap-6">
-            {PASS_TIERS.map((tier, idx) => {
-              const isSelected = selectedTier.id === tier.id;
-              return (
-                <Reveal
-                  key={tier.id}
-                  delay={idx * 0.06}
-                  className={cn(
-                    "nvj-bento-card flex flex-col justify-between p-5 sm:p-7",
-                    tier.recommended && "border-[#FBC44B]/60 shadow-[0_14px_40px_rgba(251,196,75,0.16)]",
-                    isSelected && "ring-2 ring-[#FBC44B]",
-                  )}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-display text-[10px] font-extrabold uppercase tracking-[0.12em]",
-                          tier.id === "diamond"
-                            ? "bg-linear-to-r from-[#FFE599] to-[#FBC44B] text-[#040D1E]"
-                            : tier.id === "gold"
-                              ? "border border-[#FBC44B]/50 bg-[#FBC44B]/15 text-[#FBC44B]"
-                              : "border border-white/20 bg-white/8 text-slate-200",
-                        )}
-                      >
-                        <Crown className="h-3 w-3" />
-                        {tier.name}
-                      </span>
-                      <span className="text-[11px] font-medium text-slate-400">{tier.seatZone}</span>
-                    </div>
-
-                    <div className="mt-5 flex items-baseline gap-2">
-                      <span className="font-display text-3xl font-extrabold text-white sm:text-4xl">
-                        {tier.price}
-                      </span>
-                      <span className="text-xs text-slate-400">/ student pass</span>
-                    </div>
-
-                    <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-xs text-slate-200 sm:text-sm">
-                      {tier.perks.map((perk) => (
-                        <li key={perk} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FBC44B]" />
-                          <span>{perk}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <RazorpayCheckoutButton
-                    amountPaise={tier.amountPaise}
-                    itemTitle={`Pleats By Saridha — ${tier.name} Pass (${tier.price})`}
-                    description={`Vijayawada Master Class · ${tier.seatZone}`}
-                    receipt={`mc_${tier.id}_${Date.now()}`}
-                    notes={{
-                      pass: tier.name,
-                      event: "Vijayawada One-Day Look & Learn Master Class",
-                      student: studentName || "Guest",
-                    }}
-                    prefill={{
-                      name: studentName.trim(),
-                      contact: studentPhone.trim(),
-                    }}
-                    onBeforeCheckout={() => {
-                      setSelectedTier(tier);
-                      setPaymentError(null);
-                    }}
-                    onSuccess={(result) => handlePaymentSuccess(tier, result)}
-                    onError={(msg) => setPaymentError(msg)}
+          <div className="mt-8 grid items-center gap-6 md:mt-10 xl:grid-cols-12">
+            <div className="grid gap-5 md:grid-cols-3 md:gap-5 xl:col-span-9">
+              {PASS_TIERS.map((tier, idx) => {
+                const isSelected = selectedTier.id === tier.id;
+                return (
+                  <Reveal
+                    key={tier.id}
+                    delay={idx * 0.06}
                     className={cn(
-                      "mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.1em] transition-all",
-                      isSelected || tier.recommended
-                        ? "bg-linear-to-r from-[#FFD56B] to-[#FBC44B] text-[#040D1E] shadow-[0_4px_18px_rgba(251,196,75,0.35)] hover:opacity-95"
-                        : "border border-[#FBC44B]/45 bg-[#FBC44B]/10 text-[#FBC44B] hover:bg-[#FBC44B] hover:text-[#040D1E]",
+                      "nvj-bento-card flex flex-col justify-between p-5 sm:p-6",
+                      tier.recommended && "border-[#FBC44B]/60 shadow-[0_14px_40px_rgba(251,196,75,0.16)]",
+                      isSelected && "ring-2 ring-[#FBC44B]",
                     )}
                   >
-                    Book {tier.name} Pass <ArrowRight className="h-3.5 w-3.5" />
-                  </RazorpayCheckoutButton>
-                </Reveal>
-              );
-            })}
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-display text-[10px] font-extrabold uppercase tracking-[0.12em]",
+                            tier.id === "diamond"
+                              ? "bg-linear-to-r from-[#FFE599] to-[#FBC44B] text-[#040D1E]"
+                              : tier.id === "gold"
+                                ? "border border-[#FBC44B]/50 bg-[#FBC44B]/15 text-[#FBC44B]"
+                                : "border border-white/20 bg-white/8 text-slate-200",
+                          )}
+                        >
+                          <Crown className="h-3 w-3" />
+                          {tier.name}
+                        </span>
+                        <span className="text-[11px] font-medium text-slate-400">{tier.seatZone}</span>
+                      </div>
+
+                      <div className="mt-5 flex items-baseline gap-2">
+                        <span className="font-display text-3xl font-extrabold text-white sm:text-4xl">
+                          {tier.price}
+                        </span>
+                        <span className="text-xs text-slate-400">/ student pass</span>
+                      </div>
+
+                      <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-xs text-slate-200 sm:text-sm">
+                        {tier.perks.map((perk) => (
+                          <li key={perk} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FBC44B]" />
+                            <span>{perk}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <RazorpayCheckoutButton
+                      amountPaise={tier.amountPaise}
+                      itemTitle={`Pleats By Saridha — ${tier.name} Pass (${tier.price})`}
+                      description={`Vijayawada Master Class · ${tier.seatZone}`}
+                      receipt={`mc_${tier.id}_${Date.now()}`}
+                      notes={{
+                        pass: tier.name,
+                        event: "Vijayawada One-Day Look & Learn Master Class",
+                        student: studentName || "Guest",
+                      }}
+                      prefill={{
+                        name: studentName.trim(),
+                        contact: studentPhone.trim(),
+                      }}
+                      onBeforeCheckout={() => {
+                        setSelectedTier(tier);
+                        setPaymentError(null);
+                      }}
+                      onSuccess={(result) => handlePaymentSuccess(tier, result)}
+                      onError={(msg) => setPaymentError(msg)}
+                      className={cn(
+                        "mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.1em] transition-all",
+                        isSelected || tier.recommended
+                          ? "bg-linear-to-r from-[#FFD56B] to-[#FBC44B] text-[#040D1E] shadow-[0_4px_18px_rgba(251,196,75,0.35)] hover:opacity-95"
+                          : "border border-[#FBC44B]/45 bg-[#FBC44B]/10 text-[#FBC44B] hover:bg-[#FBC44B] hover:text-[#040D1E]",
+                      )}
+                    >
+                      Book {tier.name} Pass <ArrowRight className="h-3.5 w-3.5" />
+                    </RazorpayCheckoutButton>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            <Reveal delay={0.14} className="flex flex-col items-center justify-center xl:col-span-3">
+              <img
+                src={saridhaSareePleatsCutoutImg}
+                alt="Traditional gold and maroon box pre-pleated bridal saree drape"
+                loading="eager"
+                decoding="async"
+                className="max-h-96 w-auto object-contain drop-shadow-[0_18px_42px_rgba(251,196,75,0.22)] xl:max-h-116"
+              />
+            </Reveal>
           </div>
 
           {paymentError && (

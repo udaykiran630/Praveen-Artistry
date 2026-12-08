@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { formatFee, whatsappLink } from "@/lib/brand";
+import { saveRegistrationFallback } from "@/lib/leads";
 import {
   registrationSchema,
   submitRegistration,
@@ -81,6 +82,10 @@ export function RegistrationForm({
       setDone({ name: v.full_name.split(" ")[0] ?? v.full_name, course: res.courseTitle });
     } catch {
       const courseTitle = course?.title ?? "Makeup Course";
+      await saveRegistrationFallback(payload, {
+        courseTitle,
+        amountDue: course?.registration_amount ?? course?.fee ?? null,
+      });
       const firstName = v.full_name.split(" ")[0] ?? v.full_name;
       const msg = `Hello Praveen Artistry! Student Registration:\nName: ${v.full_name}\nMobile: ${v.mobile}\nEmail: ${v.email}\nCourse: ${courseTitle}${payload.preferred_batch ? `\nBatch: ${payload.preferred_batch}` : ""}`;
       window.open(whatsappLink(settings.whatsapp, msg), "_blank", "noopener,noreferrer");

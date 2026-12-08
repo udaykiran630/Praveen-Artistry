@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/brand";
+import { saveEnquiryFallback } from "@/lib/leads";
 import { enquirySchema, submitEnquiry, type EnquiryInput } from "@/lib/site.functions";
 import { WhatsAppIcon } from "./InstagramIcon";
 import { Field, fieldClass } from "./fields";
@@ -27,7 +28,8 @@ export function EnquiryForm({ topics }: { topics: string[] }) {
       setSent(true);
       reset();
     } catch {
-      // On static hosting (Netlify Drop / Hostinger), route directly via WhatsApp
+      // On static hosting or when server service-role key is unset, persist via browser client fallback
+      await saveEnquiryFallback(v);
       const text = `Hello Praveen Artistry! Enquiry from ${v.name} (${v.phone})${v.topic ? ` regarding ${v.topic}` : ""}: ${v.message}`;
       window.open(whatsappLink(settings.whatsapp, text), "_blank", "noopener,noreferrer");
       setSent(true);

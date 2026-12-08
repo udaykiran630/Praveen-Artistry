@@ -30,6 +30,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { telLink, whatsappLink } from "@/lib/brand";
+import { saveWorkshopPaymentLead } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/warangal")({
@@ -211,6 +212,15 @@ function WarangalSeminarPage() {
       ...result,
       tierName: tier.name,
       price: tier.price,
+    });
+    void saveWorkshopPaymentLead({
+      fullName: studentName,
+      mobile: studentPhone,
+      courseTitle: `Alankar Warangal — ${tier.name}`,
+      preferredBatch: "3 Jan 2027",
+      amountInr: Math.round(tier.amountPaise / 100),
+      orderId: result.orderId,
+      paymentId: result.paymentId,
     });
   };
 

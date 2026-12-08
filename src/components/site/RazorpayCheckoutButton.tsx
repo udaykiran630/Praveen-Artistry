@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 
 interface RazorpaySuccessPayload {
   razorpay_payment_id: string;
-  razorpay_order_id: string;
-  razorpay_signature: string;
+  razorpay_order_id?: string;
+  razorpay_signature?: string;
 }
 
 interface RazorpayFailedPayload {
@@ -88,8 +88,9 @@ function loadRazorpayCheckoutScript(): Promise<void> {
 }
 
 /**
- * Triggers order creation via POST /api/create-order, opens Razorpay Standard
- * Checkout modal, and verifies payment signature via POST /api/verify-payment.
+ * Triggers Razorpay Standard Checkout: uses POST /api/create-order +
+ * /api/verify-payment when a server backend is available, and falls back to
+ * direct client-side Checkout on static hosting where /api routes are absent.
  */
 export function RazorpayCheckoutButton({
   amountPaise,
@@ -133,40 +134,58 @@ export function RazorpayCheckoutButton({
         throw new Error("Razorpay SDK did not initialize.");
       }
 
-      const orderRes = await fetch("/api/create-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          amount: Math.round(amountPaise),
-          currency: "INR",
-          receipt: receipt || `pa_${Date.now()}`,
-          notes: notes ?? { item: itemTitle },
-        }),
-      });
+      const receiptId = receipt || `pa_${Date.now()}`;
+      let orderId: string | undefined;
+      let finalAmount = Math.round(amountPaise);
+      let finalCurrency = "INR";
 
-      const contentType = orderRes.headers.get("content-type") ?? "";
-      if (!contentType.includes("application/json")) {
-        throw new Error(
-          "Payment backend (/api/create-order) is unavailable on static hosting. Run the full-stack server (npm run dev / Vercel) for live Razorpay checkout.",
-        );
-      }
+      try {
+        const orderRes = await fetch("/api/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            amount: finalAmount,
+            currency: finalCurrency,
+            receipt: receiptId,
+            notes: notes ?? { item: itemTitle },
+          }),
+        });
 
-      const orderData = (await orderRes.json()) as {
-        order_id?: string;
-        amount?: number;
-        currency?: string;
-        error?: string;
-      };
+        const contentType = orderRes.headers.get("content-type") ?? "";
+        const isStaticHostFallback =
+          !contentType.includes("application/json") ||
+          orderRes.status === 404 ||
+          orderRes.status === 405;
 
-      if (!orderRes.ok || !orderData.order_id) {
-        throw new Error(orderData.error || "Unable to create Razorpay order.");
+        if (!isStaticHostFallback) {
+          const orderData = (await orderRes.json()) as {
+            order_id?: string;
+            amount?: number;
+            currency?: string;
+            error?: string;
+          };
+
+          if (!orderRes.ok || !orderData.order_id) {
+            throw new Error(orderData.error || "Unable to create Razorpay order.");
+          }
+
+          orderId = orderData.order_id;
+          finalAmount = orderData.amount ?? finalAmount;
+          finalCurrency = orderData.currency ?? finalCurrency;
+        }
+      } catch (err) {
+        // Fall back to direct Razorpay Standard Checkout only when the backend
+        // endpoint itself is unreachable; re-throw explicit server/auth errors.
+        if (!(err instanceof TypeError)) {
+          throw err;
+        }
       }
 
       const rzp = new window.Razorpay({
         key: keyId,
-        order_id: orderData.order_id,
-        amount: orderData.amount ?? Math.round(amountPaise),
-        currency: orderData.currency ?? "INR",
+        ...(orderId ? { order_id: orderId } : {}),
+        amount: finalAmount,
+        currency: finalCurrency,
         name: "Praveen Artistry",
         description: description || itemTitle,
         prefill: {
@@ -184,29 +203,34 @@ export function RazorpayCheckoutButton({
         },
         handler: async (response: RazorpaySuccessPayload) => {
           try {
-            const verifyRes = await fetch("/api/verify-payment", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_signature: response.razorpay_signature,
-              }),
-            });
+            if (response.razorpay_order_id && response.razorpay_signature) {
+              const verifyRes = await fetch("/api/verify-payment", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_signature: response.razorpay_signature,
+                }),
+              });
 
-            const verifyData = (await verifyRes.json().catch(() => ({}))) as {
-              verified?: boolean;
-              error?: string;
-            };
+              const verifyContentType = verifyRes.headers.get("content-type") ?? "";
+              if (verifyContentType.includes("application/json")) {
+                const verifyData = (await verifyRes.json().catch(() => ({}))) as {
+                  verified?: boolean;
+                  error?: string;
+                };
 
-            if (!verifyRes.ok || !verifyData.verified) {
-              reportError(verifyData.error || "Payment signature verification failed.");
-              return;
+                if (!verifyRes.ok || !verifyData.verified) {
+                  reportError(verifyData.error || "Payment signature verification failed.");
+                  return;
+                }
+              }
             }
 
-            toast.success(`Payment verified for ${itemTitle}!`);
+            toast.success(`Payment completed for ${itemTitle}!`);
             onSuccess?.({
-              orderId: response.razorpay_order_id,
+              orderId: response.razorpay_order_id || receiptId,
               paymentId: response.razorpay_payment_id,
             });
           } catch (err) {

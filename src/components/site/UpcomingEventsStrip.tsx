@@ -1,17 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import bridalImg from "@/assets/course-bridal.jpg";
-import hdImg from "@/assets/course-hd.jpg";
-import professionalImg from "@/assets/course-professional.jpg";
 import masterclassLookGoldImg from "@/assets/masterclass-look-gold.jpg";
 import masterclassLookOrangeImg from "@/assets/masterclass-look-orange.jpg";
 import alankarBlueImg from "@/assets/alankar-blue.jpg";
+import alankarTerracottaImg from "@/assets/alankar-terracotta.jpg";
+import anuragPosterImg from "@/assets/anurag-workshop-poster.jpg";
 import { cn } from "@/lib/utils";
 
-type StatusFilter = "all" | "masterclass" | "academy" | "upcoming";
-type CityFilter =
-  "all" | "Vijayawada" | "Warangal" | "Rajamahendravaram" | "Box Pleating" | "Bridal & HD";
+type StatusFilter = "all" | "masterclass" | "upcoming";
+type CityFilter = "all" | "Vijayawada" | "Warangal" | "Bhimavaram" | "Box Pleating";
 
 interface FeaturedEventCard {
   id: string;
@@ -26,7 +24,7 @@ interface FeaturedEventCard {
   highlightNote: string;
   priceNote: string;
   ctaLabel: string;
-  to: "/masterclass" | "/warangal" | "/register";
+  to: "/masterclass" | "/vijayawada" | "/warangal" | "/bhimavaram";
   search?: { course: string };
   hash?: string;
   featured?: boolean;
@@ -35,6 +33,24 @@ interface FeaturedEventCard {
 }
 
 const EVENT_CARDS: FeaturedEventCard[] = [
+  {
+    id: "vijayawada-anurag",
+    image: anuragPosterImg,
+    imageAlt: "2 Days International Makeup Workshop by Anurag Arya Vardhan in Vijayawada",
+    imagePos: "object-[center_12%]",
+    cityTag: "VIJAYAWADA",
+    badge: "ANURAG ARYA VARDHAN",
+    title: "2 Days International Makeup Workshop",
+    schedule: "08 & 09 Jan 2027 • Hands-On + Awards",
+    locationLabel: "Vijayawada • Premium ₹25K / Diamond ₹20K",
+    highlightNote: "Airbrush & International Glam • ₹8,000 Advance",
+    priceNote: "From ₹8,000 Adv",
+    ctaLabel: "Book Now",
+    to: "/vijayawada",
+    featured: true,
+    statusTags: ["masterclass", "upcoming"],
+    cityTags: ["Vijayawada"],
+  },
   {
     id: "vijayawada-saridha",
     image: masterclassLookGoldImg,
@@ -72,76 +88,22 @@ const EVENT_CARDS: FeaturedEventCard[] = [
     cityTags: ["Warangal"],
   },
   {
-    id: "saridha-tiers",
-    image: masterclassLookOrangeImg,
-    imageAlt: "Traditional bridal box pre-pleating look by Saridha",
+    id: "bhimavaram-alankar",
+    image: alankarTerracottaImg,
+    imageAlt: "Alankar One Day Seminar in Bhimavaram with Padmaja Sundeep Mam",
     imagePos: "object-[center_12%]",
-    cityTag: "BOX PLEATING",
-    badge: "SAREE DRAPING",
-    title: "Box Pre Pleating, Hanger & Client Measurements",
-    schedule: "4 Core Techniques • Photography & Certificate",
-    locationLabel: "Diamond ₹1,599 • Gold ₹999 • Silver ₹499",
-    highlightNote: "Includes Certificate + Photography with Saridha Mam",
-    priceNote: "Seats Filling Fast",
-    ctaLabel: "View Tiers",
-    to: "/masterclass",
-    hash: "tiers",
+    cityTag: "BHIMAVARAM",
+    badge: "ALANKAR SEMINAR",
+    title: "Alankar One-Day Seminar — Bhimavaram",
+    schedule: "21 · 2027 (Month TBA) • Padmaja Sundeep Mam",
+    locationLabel: "Bhimavaram, Andhra Pradesh • VIP / Gold / Silver / Bronze",
+    highlightNote: "Pro Makeup Hacks • Video Allowed • Lunch & Certificate",
+    priceNote: "From ₹1,500/-",
+    ctaLabel: "Book Now",
+    to: "/bhimavaram",
+    featured: true,
     statusTags: ["masterclass", "upcoming"],
-    cityTags: ["Vijayawada", "Box Pleating"],
-  },
-  {
-    id: "pro-makeup",
-    image: professionalImg,
-    imageAlt: "Professional makeup artist batch at Praveen Artistry",
-    imagePos: "object-[center_20%]",
-    cityTag: "RAJAMAHENDRAVARAM",
-    badge: "ACADEMY BATCH",
-    title: "Professional Makeup Artist & Studio Course",
-    schedule: "Mon – Sun • Small Personal Attention Batches",
-    locationLabel: "Venkateswara Nagar, Rajamahendravaram",
-    highlightNote: "Hands-on Live Model Training + Portfolio",
-    priceNote: "Admissions Open",
-    ctaLabel: "Book Now",
-    to: "/register",
-    search: { course: "professional-makeup" },
-    statusTags: ["academy", "upcoming"],
-    cityTags: ["Rajamahendravaram", "Bridal & HD"],
-  },
-  {
-    id: "bridal-mastery",
-    image: bridalImg,
-    imageAlt: "South Indian bridal makeup and draping class",
-    imagePos: "object-[center_18%]",
-    cityTag: "BRIDAL & HD",
-    badge: "SIGNATURE BATCH",
-    title: "South Indian Bridal & Muhurtham Artistry",
-    schedule: "Live Model Demos • Draping & Jewellery Styling",
-    locationLabel: "Praveen Artistry Studio, Rajamahendravaram",
-    highlightNote: "Traditional & Contemporary Bridal Looks",
-    priceNote: "Hands-on Batch",
-    ctaLabel: "Book Now",
-    to: "/register",
-    search: { course: "bridal-makeup" },
-    statusTags: ["academy"],
-    cityTags: ["Rajamahendravaram", "Bridal & HD"],
-  },
-  {
-    id: "hd-bootcamp",
-    image: hdImg,
-    imageAlt: "HD & airbrush bridal glow course",
-    imagePos: "object-[center_18%]",
-    cityTag: "CAMERA-READY",
-    badge: "STUDIO COURSE",
-    title: "HD, Airbrush & Reception Glam Training",
-    schedule: "Day & Flexible Studio Slots • Certified",
-    locationLabel: "Opp. Temple Street Park, Rajamahendravaram",
-    highlightNote: "Long-Wear Base Blending & Skin Prep",
-    priceNote: "Next Batch Soon",
-    ctaLabel: "Book Now",
-    to: "/register",
-    search: { course: "hd-makeup" },
-    statusTags: ["academy"],
-    cityTags: ["Rajamahendravaram", "Bridal & HD"],
+    cityTags: ["Bhimavaram"],
   },
 ];
 
@@ -159,21 +121,14 @@ const STATUS_TABS: { id: StatusFilter; label: string; count: number; dot?: strin
     count: EVENT_CARDS.filter((c) => c.statusTags.includes("upcoming")).length,
     dot: "bg-emerald-400",
   },
-  {
-    id: "academy",
-    label: "Academy",
-    count: EVENT_CARDS.filter((c) => c.statusTags.includes("academy")).length,
-    dot: "bg-[#FBC44B]",
-  },
 ];
 
 const CITY_FILTERS: CityFilter[] = [
   "all",
   "Vijayawada",
   "Warangal",
-  "Rajamahendravaram",
+  "Bhimavaram",
   "Box Pleating",
-  "Bridal & HD",
 ];
 
 /**
@@ -244,15 +199,25 @@ export function UpcomingEventsStrip() {
                 to="/masterclass"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
               >
-                <Sparkles className="h-3 w-3 text-[#B47C25]" />
                 Vijayawada Master Class <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/vijayawada"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
+              >
+                Vijayawada Workshop <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 to="/warangal"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
               >
-                <Sparkles className="h-3 w-3 text-[#B47C25]" />
                 Warangal Seminar <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                to="/bhimavaram"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#B47C25]/45 bg-[#FEF6DF] px-3.5 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D5311] transition-colors hover:bg-[#FBC44B] hover:text-[#040D1E] sm:text-[11px]"
+              >
+                Bhimavaram Seminar <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -367,7 +332,7 @@ export function UpcomingEventsStrip() {
                     to={card.to}
                     {...(card.search ? { search: card.search } : {})}
                     {...(card.hash ? { hash: card.hash } : {})}
-                    className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#FFD56B] to-[#FBC44B] px-3.5 py-1.5 font-display text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#040D1E] shadow-[0_4px_14px_rgba(251,196,75,0.35)] transition-transform hover:-translate-y-0.5"
+                    className="nvj-book-shine inline-flex items-center gap-1 rounded-full bg-linear-to-r from-[#FFD56B] to-[#FBC44B] px-3.5 py-1.5 font-display text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#040D1E] shadow-[0_4px_14px_rgba(251,196,75,0.35)] transition-transform hover:-translate-y-0.5"
                   >
                     {card.ctaLabel}
                   </Link>

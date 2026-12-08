@@ -322,6 +322,51 @@
   animation: nvjSlowBlink 2.6s ease-in-out infinite;
 }
 
+@keyframes nvjBookGlow {
+  0%,
+  100% {
+    box-shadow: 0 4px 14px rgba(251, 196, 75, 0.35), 0 0 0 0 rgba(251, 196, 75, 0.45);
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 6px 24px rgba(251, 196, 75, 0.78), 0 0 0 5px rgba(251, 196, 75, 0);
+    filter: brightness(1.09);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes nvjBookSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  55%,
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+.nvj-book-shine {
+  position: relative;
+  overflow: hidden;
+  animation: nvjBookGlow 1.9s ease-in-out infinite;
+}
+
+.nvj-book-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: nvjBookSweep 2.4s ease-in-out infinite;
+}
+
 .nvj-no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -355,7 +400,9 @@
   .nvj-preloader-logo,
   .nvj-preloader-bar,
   .nvj-marquee-track,
-  .nvj-slow-blink {
+  .nvj-slow-blink,
+  .nvj-book-shine,
+  .nvj-book-shine::after {
     animation: none;
   }
 }
