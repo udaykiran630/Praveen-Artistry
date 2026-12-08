@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import heroImg from "@/assets/hero-bride.jpg";
-import bridalImg from "@/assets/course-bridal.jpg";
+import academyPortraitImg from "@/assets/course-hd.jpg";
 import { Button } from "@/components/ui/button";
 import { CourseCard } from "@/components/site/CourseCard";
 import { GalleryGrid } from "@/components/site/GalleryGrid";
@@ -150,7 +150,7 @@ function Home() {
         <div className="relative z-10 mx-auto grid max-w-330 items-center gap-7 px-4 md:grid-cols-12 md:gap-12 md:px-6">
           <Reveal className="min-w-0 md:col-span-5">
             <div className="frame-gold relative z-20">
-              <img src={bridalImg} alt="South Indian bridal makeup with temple jewellery" loading="eager" decoding="async" className="aspect-4/3 w-full object-cover sm:aspect-4/5" />
+              <img src={academyPortraitImg} alt="HD bridal makeup and pearl jewellery styling at Praveen Artistry" loading="eager" decoding="async" className="aspect-4/3 w-full object-cover object-[center_18%] sm:aspect-4/5" />
             </div>
           </Reveal>
           <div className="min-w-0 md:col-span-6 md:col-start-7">
