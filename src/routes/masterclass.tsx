@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import vijayawadaHeroImg from "@/assets/vijayawada-hero.jpg";
 import saridhaHeroCutoutImg from "@/assets/saridha-hero-cutout.png";
@@ -148,6 +148,40 @@ function MasterClassPage() {
     (VerifiedPaymentResult & { tierName: string; price: string }) | null
   >(null);
   const [copied, setCopied] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+
+    const checkFooter = () => {
+      const rect = footer.getBoundingClientRect();
+      setFooterVisible(rect.top < window.innerHeight);
+    };
+
+    checkFooter();
+    window.addEventListener("scroll", checkFooter, { passive: true });
+    window.addEventListener("resize", checkFooter, { passive: true });
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              if (entry) setFooterVisible(entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight);
+            },
+            { threshold: 0 },
+          )
+        : null;
+    observer?.observe(footer);
+
+    return () => {
+      window.removeEventListener("scroll", checkFooter);
+      window.removeEventListener("resize", checkFooter);
+      observer?.disconnect();
+    };
+  }, []);
 
   const upiPhone = "8019208036";
   const altPhone = "9346359536";
@@ -639,8 +673,14 @@ function MasterClassPage() {
         </div>
       </section>
 
-      {/* Fixed Bottom Seat Booking Bar */}
-      <div className="fixed inset-x-0 bottom-20 z-30 border-t border-[#FBC44B]/60 bg-[#040D1E]/92 px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md md:px-6 lg:bottom-0">
+      {/* Fixed Bottom Seat Booking Bar (hidden once footer enters viewport) */}
+      <div
+        aria-hidden={footerVisible}
+        className={cn(
+          "fixed inset-x-0 bottom-20 z-30 border-t border-[#FBC44B]/60 bg-[#040D1E]/92 px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 md:px-6 lg:bottom-0",
+          footerVisible && "pointer-events-none translate-y-full opacity-0",
+        )}
+      >
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
           <div>
             <p className="font-display text-sm font-extrabold tracking-[0.02em] text-white sm:text-base">
