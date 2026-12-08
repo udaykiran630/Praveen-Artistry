@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import masterclassLookGoldImg from "@/assets/masterclass-look-gold.jpg";
 import masterclassLookOrangeImg from "@/assets/masterclass-look-orange.jpg";
 import alankarBlueImg from "@/assets/alankar-blue.jpg";
-import alankarTerracottaImg from "@/assets/alankar-terracotta.jpg";
+import alankarBhimavaramPosterImg from "@/assets/alankar-bhimavaram-poster.jpg";
 import anuragPosterImg from "@/assets/anurag-workshop-poster.jpg";
 import { cn } from "@/lib/utils";
 
@@ -89,13 +89,13 @@ const EVENT_CARDS: FeaturedEventCard[] = [
   },
   {
     id: "bhimavaram-alankar",
-    image: alankarTerracottaImg,
-    imageAlt: "Alankar One Day Seminar in Bhimavaram with Padmaja Sundeep Mam",
-    imagePos: "object-[center_12%]",
+    image: alankarBhimavaramPosterImg,
+    imageAlt: "Alankar One Day Seminar in Bhimavaram on Jan 21st with Padmaja Sundeep Mam",
+    imagePos: "object-[center_26%]",
     cityTag: "BHIMAVARAM",
     badge: "ALANKAR SEMINAR",
     title: "Alankar One-Day Seminar — Bhimavaram",
-    schedule: "21 · 2027 (Month TBA) • Padmaja Sundeep Mam",
+    schedule: "21 January 2027 • Padmaja Sundeep Mam",
     locationLabel: "Bhimavaram, Andhra Pradesh • VIP / Gold / Silver / Bronze",
     highlightNote: "Pro Makeup Hacks • Video Allowed • Lunch & Certificate",
     priceNote: "From ₹1,500/-",
