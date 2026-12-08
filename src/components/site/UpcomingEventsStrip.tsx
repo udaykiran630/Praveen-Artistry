@@ -3,8 +3,8 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import masterclassLookGoldImg from "@/assets/masterclass-look-gold.jpg";
 import masterclassLookOrangeImg from "@/assets/masterclass-look-orange.jpg";
-import alankarBlueImg from "@/assets/alankar-blue.jpg";
 import alankarBhimavaramPosterImg from "@/assets/alankar-bhimavaram-poster.jpg";
+import alankarWarangalPosterImg from "@/assets/alankar-warangal-poster.jpg";
 import anuragPosterImg from "@/assets/anurag-workshop-poster.jpg";
 import { cn } from "@/lib/utils";
 
@@ -71,9 +71,9 @@ const EVENT_CARDS: FeaturedEventCard[] = [
   },
   {
     id: "warangal-alankar",
-    image: alankarBlueImg,
-    imageAlt: "Alankar One Day Seminar in Warangal with Padmaja Sundeep Mam",
-    imagePos: "object-[center_12%]",
+    image: alankarWarangalPosterImg,
+    imageAlt: "Alankar One Day Seminar in Warangal on Jan 3rd with Padmaja Sundeep Mam",
+    imagePos: "object-[center_26%]",
     cityTag: "WARANGAL",
     badge: "ALANKAR SEMINAR",
     title: "Alankar One-Day Seminar — Warangal",
