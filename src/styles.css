@@ -209,6 +209,13 @@
   }
 }
 
+@utility nvj-bento-card-solid {
+  background: linear-gradient(165deg, #071B38 0%, #040D1E 100%);
+  &:hover {
+    background: linear-gradient(165deg, #0A254D 0%, #051126 100%);
+  }
+}
+
 @utility font-accent-italic {
   font-family: var(--font-accent);
   font-style: italic;

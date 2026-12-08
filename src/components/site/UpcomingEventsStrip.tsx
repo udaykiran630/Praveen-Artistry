@@ -36,7 +36,7 @@ const EVENT_CARDS: FeaturedEventCard[] = [
     id: "vijayawada-anurag",
     image: anuragPosterImg,
     imageAlt: "2 Days International Makeup Workshop by Anurag Arya Vardhan in Vijayawada",
-    imagePos: "object-[center_12%]",
+    imagePos: "object-[center_20%]",
     cityTag: "VIJAYAWADA",
     badge: "ANURAG ARYA VARDHAN",
     title: "2 Days International Makeup Workshop",
@@ -275,7 +275,7 @@ export function UpcomingEventsStrip() {
               <article
                 key={card.id}
                 className={cn(
-                  "nvj-bento-card group flex w-68 shrink-0 snap-start flex-col justify-between sm:w-72",
+                  "nvj-bento-card nvj-bento-card-solid group flex w-68 shrink-0 snap-start flex-col justify-between sm:w-72",
                   card.featured && "border-[#FBC44B]/60 shadow-[0_12px_34px_rgba(251,196,75,0.16)]",
                 )}
               >
