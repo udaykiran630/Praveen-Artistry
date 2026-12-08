@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import alankarBlueImg from "@/assets/alankar-blue.jpg";
 import alankarTerracottaImg from "@/assets/alankar-terracotta.jpg";
 import warangalHeroImg from "@/assets/warangal-hero.jpg";
+import { FixedBottomSeatBar } from "@/components/site/FixedBottomSeatBar";
 import {
   RazorpayCheckoutButton,
   type VerifiedPaymentResult,
@@ -830,6 +831,11 @@ function WarangalSeminarPage() {
           </Reveal>
         </div>
       </section>
+
+      <FixedBottomSeatBar
+        title="Warangal · Alankar Seminar"
+        subtitle="3 Jan 2027 · Seats from ₹1,500"
+      />
     </>
   );
 }

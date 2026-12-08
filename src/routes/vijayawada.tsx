@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import anuragPosterImg from "@/assets/anurag-workshop-poster.jpg";
 import anuragQrImg from "@/assets/anurag-qr.jpg";
 import vijayawadaHeroImg from "@/assets/vijayawada-hero.jpg";
+import { FixedBottomSeatBar } from "@/components/site/FixedBottomSeatBar";
 import {
   RazorpayCheckoutButton,
   type VerifiedPaymentResult,
@@ -1003,6 +1004,11 @@ function VijayawadaAnuragWorkshopPage() {
           </Reveal>
         </div>
       </section>
+
+      <FixedBottomSeatBar
+        title="Vijayawada · Anurag Arya Vardhan"
+        subtitle="Limited to 20 Premium seats · ₹8,000 Advance"
+      />
     </>
   );
 }

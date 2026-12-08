@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import alankarBlueImg from "@/assets/alankar-blue.jpg";
 import alankarTerracottaImg from "@/assets/alankar-terracotta.jpg";
 import bhimavaramHeroImg from "@/assets/bhimavaram-hero.jpg";
+import { FixedBottomSeatBar } from "@/components/site/FixedBottomSeatBar";
 import {
   RazorpayCheckoutButton,
   type VerifiedPaymentResult,
@@ -829,6 +830,11 @@ function BhimavaramSeminarPage() {
           </Reveal>
         </div>
       </section>
+
+      <FixedBottomSeatBar
+        title="Bhimavaram · Alankar Seminar"
+        subtitle="Limited seats · Seats from ₹1,500"
+      />
     </>
   );
 }
