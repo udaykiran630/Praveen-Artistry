@@ -189,9 +189,9 @@ function Home() {
               </Button>
             </Reveal>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-7 md:mt-10 lg:grid-cols-3">
+          <div className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 sm:gap-7 md:mt-10 lg:grid-cols-3">
             {data.courses.map((c, i) => (
-              <Reveal key={c.id} delay={(i % 3) * 0.03}>
+              <Reveal key={c.id} delay={(i % 3) * 0.03} className="h-full">
                 <CourseCard course={c} index={i} />
               </Reveal>
             ))}

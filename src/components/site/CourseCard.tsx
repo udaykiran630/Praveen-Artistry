@@ -8,7 +8,7 @@ export function CourseCard({ course, index }: { course: Course; index: number })
     <Link
       to="/courses/$slug"
       params={{ slug: course.slug }}
-      className="nvj-bento-card group relative z-20 flex flex-col"
+      className="nvj-bento-card group relative z-20 flex h-full flex-col"
     >
       <div className="relative z-20 aspect-4/3 overflow-hidden bg-[#040D1E] sm:aspect-4/5">
         <img
@@ -25,16 +25,16 @@ export function CourseCard({ course, index }: { course: Course; index: number })
       </div>
       <div className="relative z-10 flex flex-1 flex-col justify-between p-4 sm:p-6 md:p-7">
         <div>
-          <h3 className="font-display text-base font-bold uppercase tracking-[0.03em] text-white transition-colors group-hover:text-[#FBC44B] sm:text-xl">
+          <h3 className="min-h-10 font-display text-base font-bold uppercase tracking-[0.03em] text-white transition-colors group-hover:text-[#FBC44B] sm:min-h-14 sm:text-xl">
             {course.title}
           </h3>
           {course.tagline && (
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300/85 line-clamp-2 sm:mt-2.5 sm:text-[14px]">
+            <p className="mt-1.5 min-h-9 text-xs leading-relaxed text-slate-300/85 line-clamp-2 sm:mt-2.5 sm:min-h-11 sm:text-[14px]">
               {course.tagline}
             </p>
           )}
         </div>
-        <div className="mt-4 inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#FBC44B] sm:mt-5 sm:text-[11.5px]">
+        <div className="mt-auto inline-flex items-center gap-2 pt-4 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#FBC44B] sm:pt-5 sm:text-[11.5px]">
           View course{" "}
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
         </div>
