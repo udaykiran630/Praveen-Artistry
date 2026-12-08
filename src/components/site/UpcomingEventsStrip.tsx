@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import masterclassLookGoldImg from "@/assets/masterclass-look-gold.jpg";
-import masterclassLookOrangeImg from "@/assets/masterclass-look-orange.jpg";
+import saridhaVijayawadaPosterImg from "@/assets/saridha-vijayawada-poster.jpg";
 import alankarBhimavaramPosterImg from "@/assets/alankar-bhimavaram-poster.jpg";
 import alankarWarangalPosterImg from "@/assets/alankar-warangal-poster.jpg";
 import anuragPosterImg from "@/assets/anurag-workshop-poster.jpg";
@@ -53,9 +52,9 @@ const EVENT_CARDS: FeaturedEventCard[] = [
   },
   {
     id: "vijayawada-saridha",
-    image: masterclassLookGoldImg,
-    imageAlt: "Pleats By Saridha Vijayawada Master Class bridal saree draping look",
-    imagePos: "object-[center_12%]",
+    image: saridhaVijayawadaPosterImg,
+    imageAlt: "Pleats By Saridha Vijayawada Saree Draping Master Class 24 Dec poster",
+    imagePos: "object-[center_14%]",
     cityTag: "VIJAYAWADA",
     badge: "PLEATS BY SARIDHA",
     title: "One-Day Look & Learn Vijayawada Master Class",
