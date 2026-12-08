@@ -272,6 +272,33 @@ function MasterClassPage() {
         </div>
       </section>
 
+      {/* Seat Availability Strip Between Hero & Tiers (sticky while scrolling) */}
+      <div className="sticky top-[64px] md:top-[68px] z-30 border-y border-[#FBC44B]/30 bg-[#06152B]/95 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-md md:px-6">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-display text-sm font-extrabold tracking-[0.02em] text-white sm:text-base">
+              Vijayawada
+            </p>
+            <p className="text-xs text-slate-300">24 seats left · Early bird ₹499</p>
+          </div>
+
+          <div className="relative inline-block">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -left-1.5 -top-1.5 z-20 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-rose-600 shadow-sm"
+            >
+              <span className="h-1.5 w-1.5 animate-ping rounded-full bg-white" />
+            </span>
+            <a
+              href="#tiers"
+              className="nvj-book-shine inline-flex items-center justify-center rounded-lg bg-linear-to-r from-[#FFE599] via-[#FBC44B] to-[#E5A93B] px-5 py-2.5 font-display text-xs font-extrabold tracking-[0.04em] text-[#040D1E] shadow-[0_6px_20px_rgba(251,196,75,0.4)] transition-transform hover:-translate-y-0.5 sm:px-6 sm:text-sm"
+            >
+              Book My Seat
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Seat Categories & Direct Razorpay Package Booking */}
       <section id="tiers" className="relative scroll-mt-24 overflow-hidden bg-transparent py-10 md:py-16">
         <div aria-hidden className="nvj-grid-bg pointer-events-none absolute inset-0" />
